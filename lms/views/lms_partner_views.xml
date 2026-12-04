@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_lms" model="ir.ui.view">
+        <field name="name">res.partner.form.lms</field>
+        <field name="model">res.partner</field>
+        <field name="priority">0</field>
+        <field name="arch" type="xml">
+            <form string="Partner">
+                <div class="alert alert-warning oe_edit_only" role="alert" name="warning_tax"
+                     invisible="not same_vat_partner_id and not same_company_registry_partner_id">
+                    Potential duplicates:
+                    <span invisible="not same_vat_partner_id or same_company_registry_partner_id">
+                        <field name="same_vat_partner_id" context="{'show_address': False, 'show_vat': False}"/>
+                        (Same<field name="vat_label"/>)
+                    </span>
+                    <span invisible="same_vat_partner_id or not same_company_registry_partner_id">
+                        <field name="same_company_registry_partner_id" context="{'show_address': False, 'show_vat': False}"/>
+                        (Same<field name="company_registry_label"/>)
+                    </span>
+                    <span invisible="not (same_vat_partner_id and same_company_registry_partner_id and same_vat_partner_id == same_company_registry_partner_id)">
+                        <field name="same_vat_partner_id" context="{'show_address': False, 'show_vat': False}"/>
+                        (Same
+                        <field name="vat_label"/>
+                        and<field name="company_registry_label"/>)
+                    </span>
+                    <span invisible="not (same_vat_partner_id and same_company_registry_partner_id and same_vat_partner_id != same_company_registry_partner_id)">
+                        <field name="same_vat_partner_id" context="{'show_address': False, 'show_vat': False}"/>
+                        (Same<field name="vat_label"/>) and
+                        <field name="same_company_registry_partner_id" context="{'show_address': False, 'show_vat': False}"/>
+                        (Same<field name="company_registry_label"/>)
+                    </span>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_lms_orders" type="object" class="oe_stat_button" icon="fa-shopping-basket"
+                                invisible="not lms_customer" groups="lms.group_lms_reception,lms.group_lms_accountant">
+                            <field name="lms_order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                        <button name="action_lms_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not lms_customer" groups="lms.group_lms_reception,lms.group_lms_accountant">
+                            <field name="lms_total_invoiced" widget="statinfo" string="Invoiced"/>
+                        </button>
+                        <button name="action_lms_payments" type="object" class="oe_stat_button" icon="fa-money"
+                                invisible="not lms_customer" groups="lms.group_lms_reception,lms.group_lms_accountant">
+                            <field name="lms_balance" widget="statinfo" string="Balance"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="mb8">
+                        <div class="d-flex gap-3">
+                            <div class="d-flex flex-column flex-grow-1">
+                                <field name="company_type" widget="radio" options="{'horizontal': true}"/>
+                                <h1 class="mb-0 w-md-75">
+                                    <field options="{'line_breaks': False}" widget="text" class="text-break d-block" name="name" default_focus="1"
+                                           placeholder="e.g. Lumber Inc" invisible="not is_company" required="type == 'contact'"/>
+                                    <field options="{'line_breaks': False}" widget="text" class="text-break d-block" name="name" default_focus="1"
+                                           placeholder="e.g. Brandon Freeman" invisible="is_company" required="type == 'contact'"/>
+                                </h1>
+                                <div class="d-flex align-items-baseline w-md-50">
+                                    <i class="fa fa-fw me-1 fa-envelope text-primary" title="Email"/>
+                                    <field name="email" class="w-100" widget="email" required="user_ids" placeholder="Email"/>
+                                </div>
+                                <div class="d-flex align-items-baseline w-md-50">
+                                    <i class="fa fa-fw me-1 fa-phone text-primary" title="Phone"/>
+                                    <field name="phone" class="w-100" widget="phone" placeholder="Phone"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id" widget="res_partner_many2one" placeholder="Company Name..." string="Company" domain="[('is_company', '=', True)]"
+                                   context="{'default_is_company': True, 'default_user_id': user_id, 'show_address': False}"
+                                   invisible="((is_company and not parent_id) or company_name) and company_name != ''"/>
+                            <div colspan="2" class="d-flex gap-2" invisible="not company_name or company_name == '' or is_company">
+                                <label for="company_name" class="fw-bold text-nowrap"/>
+                                <field name="company_name"/>
+                                <button name="create_company" icon="fa-plus-square" string="Create" type="object" class="oe_edit_only btn-link text-nowrap"/>
+                            </div>
+                            <span class="o_form_label o_td_label o_address_type" name="address_name">
+                                <field name="type_address_label" invisible="is_company" readonly="1" class="fw-bold"/>
+                                <span invisible="not is_company">Address</span>
+                            </span>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..." class="o_address_street"/>
+                                <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" placeholder="Province" class="o_address_state" options="{'no_open': True, 'no_quick_create': True}"
+                                       context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                <div name="partner_address_country" class="d-flex justify-content-between">
+                                    <field name="country_id" placeholder="Country" class="o_address_country"
+                                           options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                                </div>
+                            </div>
+                        </group>
+                    </group>
+                    <div class="d-flex">
+                        <field name="properties" nolabel="1" columns="2"/>
+                    </div>
+
+                    <notebook colspan="4">
+                        <page name="lms" string="Laundry" groups="lms.group_lms_reception,lms.group_lms_accountant">
+                    <group>
+                        <group>
+                            <field name="user_id" string="Responsible"/>
+                            <field name="lms_customer"/>
+                            <field name="lms_customer_type" invisible="not lms_customer"/>
+                            <field name="lms_pricelist_id" invisible="not lms_customer"/>
+                            <field name="lms_department_id" invisible="not lms_customer"/>
+<!--                            <field name="lms_route_id" invisible="not lms_customer"/>-->
+                        </group>
+                        <group invisible="not lms_customer">
+                            <field name="lms_currency_id" invisible="1"/>
+                            <field name="lms_payment_days"/>
+                            <field name="lms_credit_limit"/>
+                            <field name="lms_total_invoiced"/>
+                            <field name="lms_total_paid"/>
+                            <field name="lms_balance"/>
+                        </group>
+                    </group>
+                    <field name="lms_location_ids" invisible="not lms_customer"
+                           context="{'default_partner_id': id}">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="location_type"/>
+<!--                            <field name="owner_id"/>-->
+                            <field name="department_id"/>
+<!--                            <field name="route_id"/>-->
+                            <field name="barcode" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+                        <page name="internal_notes" string="Notes">
+                            <field name="comment" placeholder="Internal notes..."/>
+                            <group name="warnings"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+    <record id="view_lms_customer_list" model="ir.ui.view">
+        <field name="name">res.partner.list.lms</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="lms_currency_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="lms_customer_type"/>
+                <field name="phone" optional="show"/>
+                <field name="lms_pricelist_id"/>
+<!--                <field name="lms_route_id" optional="hide"/>-->
+                <field name="lms_order_count" string="Orders"/>
+                <field name="lms_balance" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lms_customer_search" model="ir.ui.view">
+        <field name="name">res.partner.search.lms</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('complete_name', 'ilike', self), ('phone', 'ilike', self), ('email', 'ilike', self)]"/>
+                <field name="lms_pricelist_id"/>
+                <field name="lms_route_id"/>
+                <filter name="companies" string="Companies" domain="[('lms_customer_type', '=', 'company')]"/>
+                <filter name="owners" string="Owners" domain="[('lms_customer_type', '=', 'owner')]"/>
+                <filter name="individuals" string="Individuals" domain="[('lms_customer_type', '=', 'individual')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Customer Type" context="{'group_by': 'lms_customer_type'}"/>
+                    <filter name="group_pricelist" string="Price List" context="{'group_by': 'lms_pricelist_id'}"/>
+                    <filter name="group_route" string="Route" context="{'group_by': 'lms_route_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lms_customer" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('lms_customer', '=', True)]</field>
+        <field name="context">{'default_lms_customer': True, 'default_is_company': True, 'default_lms_customer_type': 'company'}</field>
+        <field name="search_view_id" ref="view_lms_customer_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_lms_customer_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_partner_form_lms')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first laundry customer</p>
+            <p>Companies (housekeeping), owners of villas/chalets and individuals.</p>
+        </field>
+    </record>
+</odoo>

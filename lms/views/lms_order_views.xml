@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_order_list" model="ir.ui.view">
+        <field name="name">lms.order.list</field>
+        <field name="model">lms.order</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-danger="has_issue" decoration-bf="is_express">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" column_invisible="True"/>
+                <field name="has_issue" column_invisible="True"/>
+                <field name="is_express" column_invisible="True"/>
+                <field name="name"/>
+                <field name="date_received"/>
+                <field name="partner_id"/>
+                <field name="location_id" optional="show"/>
+                <field name="department_id" optional="hide"/>
+<!--                <field name="owner_id" optional="hide"/>-->
+                <field name="bag_count" optional="hide"/>
+                <field name="qty_total" sum="Total"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="stage" widget="badge" decoration-success="stage == 'delivered'" decoration-info="stage == 'ready'"
+                       decoration-warning="stage not in ('ready', 'delivered')"/>
+                <field name="invoice_state" widget="badge" optional="show"
+                       decoration-success="invoice_state == 'invoiced'" decoration-warning="invoice_state == 'to_invoice'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lms_order_kanban" model="ir.ui.view">
+        <field name="name">lms.order.kanban</field>
+        <field name="model">lms.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage" quick_create="false" group_create="false" group_delete="false"
+                    group_edit="false" records_draggable="true" class="o_kanban_small_column">
+                <field name="currency_id"/>
+                <field name="state"/>
+                <field name="has_issue"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="partner_id"/>
+                        <field name="location_id" class="text-muted"/>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span><field name="qty_total"/> pcs · <field name="bag_count"/> bags</span>
+                            <field name="amount_total" widget="monetary"/>
+                        </div>
+                        <footer class="mt-1">
+                            <span t-if="record.is_express.raw_value" class="badge text-bg-danger me-1">Express</span>
+                            <span t-if="record.has_issue.raw_value" class="badge text-bg-warning me-1">Issue</span>
+                            <span t-if="record.state.raw_value == 'cancel'" class="badge text-bg-secondary">Cancelled</span>
+                            <field name="is_express" invisible="1"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_lms_order_form" model="ir.ui.view">
+        <field name="name">lms.order.form</field>
+        <field name="model">lms.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_next_stage" type="object" string="Next Stage" class="btn-primary"
+                            invisible="state != 'open' or stage == 'ready'"/>
+                    <button name="action_deliver" type="object" string="Deliver" class="btn-primary"
+                            invisible="state != 'open' or stage != 'ready'"/>
+                    <button name="action_print_receipt" type="object" string="Receipt"/>
+                    <button name="action_print_labels" type="object" string="Labels"/>
+                    <button name="action_send_rewash" type="object" string="Rewash"
+                            invisible="state == 'cancel' or not qty_rewash"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"
+                            confirm="Cancel this order?"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'cancel'"/>
+                    <field name="stage" widget="statusbar" options="{'clickable': '1'}" readonly="state == 'cancel'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not invoice_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Invoice</span>
+                                <field name="invoice_id" readonly="1" class="o_stat_value"/>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancel'"/>
+                    <widget name="web_ribbon" title="Delivered" bg_color="text-bg-success" invisible="state != 'done'"/>
+                    <field name="state" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1 class="d-flex align-items-center gap-2">
+                            <field name="priority" widget="priority"/>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'open'"/>
+                            <field name="location_id" readonly="state != 'open'"
+                                   context="{'default_partner_id': partner_id}"/>
+<!--                            <field name="owner_id"/>-->
+                            <field name="department_id"/>
+                            <field name="pricelist_id" readonly="state != 'open'"/>
+                        </group>
+                        <group>
+                            <field name="date_received"/>
+                            <field name="date_due"/>
+                            <field name="date_delivered" invisible="not date_delivered"/>
+                            <field name="bag_count"/>
+                            <field name="is_express"/>
+<!--                            <field name="route_id"/>-->
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Items" name="items">
+                            <field name="line_ids" readonly="state == 'cancel' or invoice_state == 'invoiced'">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="service_id"/>
+                                    <field name="qty" sum="Total"/>
+<!--                                    <field name="qty_damaged" sum="Total" optional="show"/>-->
+<!--                                    <field name="qty_missing" sum="Total" optional="show"/>-->
+<!--                                    <field name="qty_rewash" sum="Total" optional="show"/>-->
+<!--                                    <field name="qty_delivered" sum="Total" optional="show"/>-->
+                                    <field name="price_unit"/>
+                                    <field name="subtotal" sum="Total"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="qty_total"/>
+                                <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <field name="qty_rewash" invisible="1"/>
+                            <field name="invoice_state" invisible="1"/>
+                        </page>
+                        <page string="Delivery" name="delivery">
+                            <group>
+                                <group>
+                                    <field name="received_by_id"/>
+                                    <field name="delivered_to"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lms_order_search" model="ir.ui.view">
+        <field name="name">lms.order.search</field>
+        <field name="model">lms.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Order / Barcode"/>
+                <field name="partner_id"/>
+                <field name="location_id"/>
+<!--                <field name="owner_id"/>-->
+                <filter name="open" string="In Progress" domain="[('state', '=', 'open')]"/>
+                <filter name="ready" string="Ready" domain="[('stage', '=', 'ready'), ('state', '=', 'open')]"/>
+                <filter name="done" string="Delivered" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="express" string="Express" domain="[('is_express', '=', True)]"/>
+                <filter name="issues" string="Damaged / Missing / Rewash" domain="[('has_issue', '=', True)]"/>
+                <separator/>
+                <filter name="to_invoice" string="To Invoice" domain="[('invoice_state', '=', 'to_invoice')]"/>
+                <separator/>
+                <filter name="today" string="Received Today"
+                        domain="[('date_received', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="date_received" string="Received On" date="date_received"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancel')]"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage'}"/>
+<!--                    <filter name="group_route" string="Route" context="{'group_by': 'route_id'}"/>-->
+                    <filter name="group_date" string="Date" context="{'group_by': 'date_received:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_lms_order_pivot" model="ir.ui.view">
+        <field name="name">lms.order.pivot</field>
+        <field name="model">lms.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Orders">
+                <field name="partner_id" type="row"/>
+                <field name="date_received" interval="month" type="col"/>
+                <field name="qty_total" type="measure"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_lms_order_graph" model="ir.ui.view">
+        <field name="name">lms.order.graph</field>
+        <field name="model">lms.order</field>
+        <field name="arch" type="xml">
+            <graph string="Orders" type="bar">
+                <field name="date_received" interval="month"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_lms_order" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">lms.order</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Receive your first laundry order</p>
+            <p>Customer → Location / Villa → Items → Production → QC → Delivery → Invoice.</p>
+        </field>
+    </record>
+
+    <record id="action_lms_production" model="ir.actions.act_window">
+        <field name="name">Production Board</field>
+        <field name="res_model">lms.order</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('state', '=', 'open')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_lms_order_kanban')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_lms_order_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_lms_order_form')})]"/>
+    </record>
+
+    <record id="action_server_lms_order_next" model="ir.actions.server">
+        <field name="name">Move to Next Stage</field>
+        <field name="model_id" ref="model_lms_order"/>
+        <field name="binding_model_id" ref="model_lms_order"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">records.action_next_stage()</field>
+    </record>
+</odoo>

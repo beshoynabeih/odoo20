@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_invoice_list" model="ir.ui.view">
+        <field name="name">lms.invoice.list</field>
+        <field name="model">lms.invoice</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="period_from" optional="show"/>
+                <field name="period_to" optional="show"/>
+                <field name="date_due" optional="hide"/>
+                <field name="qty_total" optional="show"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="amount_paid" sum="Total"/>
+                <field name="amount_residual" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'"/>
+                <field name="payment_state" widget="badge" decoration-success="payment_state == 'paid'"
+                       decoration-warning="payment_state == 'partial'" decoration-danger="payment_state == 'not_paid'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lms_invoice_form" model="ir.ui.view">
+        <field name="name">lms.invoice.form</field>
+        <field name="model">lms.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_orders" type="object" string="Load Orders" class="btn-primary"
+                            invisible="state != 'draft' or order_count"/>
+                    <button name="action_post" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft' or not order_count and not line_ids"/>
+                    <button name="action_load_orders" type="object" string="Reload Orders"
+                            invisible="state != 'draft' or not order_count"/>
+                    <button name="action_register_payment" type="object" string="Register Payment" class="btn-primary"
+                            invisible="state != 'posted' or payment_state == 'paid'"/>
+                    <button name="action_print" type="object" string="Print" invisible="state == 'cancel'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'cancel'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"
+                            confirm="Cancel this invoice? Its orders will become available for invoicing again."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_orders" type="object" class="oe_stat_button" icon="fa-shopping-basket">
+                            <field name="order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Paid" bg_color="text-bg-success" invisible="payment_state != 'paid'"/>
+                    <widget name="web_ribbon" title="Partial" bg_color="text-bg-warning" invisible="payment_state != 'partial' or state != 'posted'"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="department_id" readonly="state != 'draft'"/>
+                            <label for="period_from" string="Period"/>
+                            <div class="o_row">
+                                <field name="period_from" readonly="state != 'draft'"/> →
+                                <field name="period_to" readonly="state != 'draft'"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="date_due" readonly="state != 'draft'"/>
+                            <field name="payment_state" invisible="state != 'posted'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="service_id"/>
+                                    <field name="name"/>
+                                    <field name="qty" sum="Total"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal" sum="Total"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="discount_amount" readonly="state != 'draft'"/>
+                                    <field name="tax_percent" readonly="state != 'draft'"/>
+                                </group>
+                                <group class="oe_subtotal_footer">
+                                    <field name="qty_total"/>
+                                    <field name="amount_untaxed"/>
+                                    <field name="amount_tax"/>
+                                    <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                                    <field name="amount_paid"/>
+                                    <field name="amount_residual" class="oe_subtotal_footer_separator"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Orders" name="orders">
+                            <field name="order_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="date_received"/>
+                                    <field name="location_id"/>
+                                    <field name="department_id"/>
+                                    <field name="qty_total" sum="Total"/>
+                                    <field name="amount_total" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payments" name="payments" invisible="state == 'draft'">
+                            <field name="payment_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="method"/>
+                                    <field name="reference"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lms_invoice_search" model="ir.ui.view">
+        <field name="name">lms.invoice.search</field>
+        <field name="model">lms.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="posted" string="Confirmed" domain="[('state', '=', 'posted')]"/>
+                <separator/>
+                <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'posted'), ('payment_state', '!=', 'paid')]"/>
+                <filter name="overdue" string="Overdue"
+                        domain="[('state', '=', 'posted'), ('payment_state', '!=', 'paid'), ('date_due', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="date" string="Invoice Date" date="date"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lms_invoice" model="ir.actions.act_window">
+        <field name="name">Invoices</field>
+        <field name="res_model">lms.invoice</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a consolidated invoice</p>
+            <p>Pick a customer and a period, then "Load Orders" collects every uninvoiced order into one invoice.</p>
+        </field>
+    </record>
+</odoo>

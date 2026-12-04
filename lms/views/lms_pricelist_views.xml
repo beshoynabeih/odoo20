@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_pricelist_list" model="ir.ui.view">
+        <field name="name">lms.pricelist.list</field>
+        <field name="model">lms.pricelist</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="contract_ref"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_lms_pricelist_form" model="ir.ui.view">
+        <field name="name">lms.pricelist.form</field>
+        <field name="model">lms.pricelist</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Company A Contract"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_ref"/>
+                            <field name="currency_id" groups="base.group_multi_currency"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Prices" name="prices">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="product_id"/>
+                                    <field name="service_id" placeholder="All services"/>
+                                    <field name="price"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Customers" name="customers">
+                            <field name="partner_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="lms_customer_type"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_lms_pricelist_line_pivot" model="ir.ui.view">
+        <field name="name">lms.pricelist.line.pivot</field>
+        <field name="model">lms.pricelist.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Price Comparison" disable_linking="1">
+                <field name="product_id" type="row"/>
+                <field name="pricelist_id" type="col"/>
+                <field name="price" type="measure" string="Price"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_lms_pricelist" model="ir.actions.act_window">
+        <field name="name">Price Lists / Contracts</field>
+        <field name="res_model">lms.pricelist</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_lms_price_compare" model="ir.actions.act_window">
+        <field name="name">Price Comparison</field>
+        <field name="res_model">lms.pricelist.line</field>
+        <field name="view_mode">pivot</field>
+    </record>
+</odoo>

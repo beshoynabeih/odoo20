@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_lms_payment" model="ir.actions.report">
+        <field name="name">Payment Receipt</field>
+        <field name="model">lms.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lms.report_lms_payment</field>
+        <field name="report_file">lms.report_lms_payment</field>
+        <field name="print_report_name">'Payment - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_lms_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_lms_payment">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>Payment Receipt <span t-out="o.name"/></h3>
+                        <table class="table table-sm mt-4">
+                            <tr><td>Date</td><td><span t-field="o.date"/></td></tr>
+                            <tr><td>Received from</td><td t-out="o.partner_id.name"/></tr>
+                            <tr><td>Amount</td><td><strong t-field="o.amount"/></td></tr>
+                            <tr><td>Method</td><td><span t-field="o.method"/></td></tr>
+                            <tr t-if="o.reference"><td>Reference</td><td t-out="o.reference"/></tr>
+                            <tr t-if="o.invoice_id"><td>For Invoice</td><td t-out="o.invoice_id.name"/></tr>
+                            <tr t-if="o.invoice_id"><td>Invoice Balance</td><td><span t-field="o.invoice_id.amount_residual"/></td></tr>
+                            <tr><td>Customer Balance</td><td><span t-field="o.partner_id.lms_balance"/></td></tr>
+                        </table>
+                        <div class="mt-5">Received by: <span t-out="o.received_by_id.name"/> &#160;&#160; Signature: ______________</div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

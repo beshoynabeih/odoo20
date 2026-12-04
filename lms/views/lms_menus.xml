@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_lms_root" name="Laundry" sequence="15" web_icon="lms,static/description/icon.png"
+              groups="group_lms_reception,group_lms_production,group_lms_driver,group_lms_accountant"/>
+
+    <menuitem id="menu_lms_operations" name="Operations" parent="menu_lms_root" sequence="10"
+              groups="group_lms_reception,group_lms_production"/>
+    <menuitem id="menu_lms_order" name="Orders" parent="menu_lms_operations" action="action_lms_order" sequence="10"/>
+    <menuitem id="menu_lms_production" name="Production Board" parent="menu_lms_operations" action="action_lms_production" sequence="20"/>
+<!--    <menuitem id="menu_lms_scan" name="Scan Barcode" parent="menu_lms_operations" action="action_lms_scan_wizard" sequence="30"/>-->
+
+<!--    <menuitem id="menu_lms_delivery" name="Delivery" parent="menu_lms_root" sequence="20"-->
+<!--              groups="group_lms_reception,group_lms_driver"/>-->
+<!--    <menuitem id="menu_lms_trip" name="Trips" parent="menu_lms_delivery" action="action_lms_trip" sequence="10"/>-->
+<!--    <menuitem id="menu_lms_route" name="Routes" parent="menu_lms_delivery" action="action_lms_route" sequence="20"/>-->
+<!--    <menuitem id="menu_lms_scan_driver" name="Scan Barcode" parent="menu_lms_delivery" action="action_lms_scan_wizard"-->
+<!--              sequence="30" groups="group_lms_driver"/>-->
+
+    <menuitem id="menu_lms_billing" name="Billing" parent="menu_lms_root" sequence="30"
+              groups="group_lms_reception,group_lms_accountant"/>
+    <menuitem id="menu_lms_invoice" name="Invoices" parent="menu_lms_billing" action="action_lms_invoice" sequence="10"/>
+    <menuitem id="menu_lms_invoice_wizard" name="Monthly Invoicing" parent="menu_lms_billing" action="action_lms_invoice_wizard"
+              sequence="20" groups="group_lms_accountant"/>
+    <menuitem id="menu_lms_payment" name="Payments" parent="menu_lms_billing" action="action_lms_payment" sequence="30"/>
+    <menuitem id="menu_lms_balance" name="Outstanding &amp; Aging" parent="menu_lms_billing" action="action_lms_balance_report" sequence="40"/>
+
+    <menuitem id="menu_lms_customers" name="Customers" parent="menu_lms_root" sequence="40"
+              groups="group_lms_reception,group_lms_accountant"/>
+    <menuitem id="menu_lms_customer" name="Customers" parent="menu_lms_customers" action="action_lms_customer" sequence="10"/>
+    <menuitem id="menu_lms_location" name="Locations / Villas" parent="menu_lms_customers" action="action_lms_location" sequence="20"/>
+    <menuitem id="menu_lms_pricelist" name="Price Lists" parent="menu_lms_customers" action="action_lms_pricelist" sequence="30"/>
+    <menuitem id="menu_lms_price_compare" name="Price Comparison" parent="menu_lms_customers" action="action_lms_price_compare" sequence="40"/>
+
+    <menuitem id="menu_lms_plant" name="Plant" parent="menu_lms_root" sequence="50" groups="group_lms_production"/>
+    <menuitem id="menu_lms_supply" name="Supplies" parent="menu_lms_plant" action="action_lms_supply" sequence="10"/>
+    <menuitem id="menu_lms_supply_move" name="Stock Movements" parent="menu_lms_plant" action="action_lms_supply_move" sequence="20"/>
+<!--    <menuitem id="menu_lms_machine" name="Machines" parent="menu_lms_plant" action="action_lms_machine" sequence="30"/>-->
+    <menuitem id="menu_lms_maintenance" name="Maintenance" parent="menu_lms_plant" action="action_lms_maintenance" sequence="40"/>
+
+    <menuitem id="menu_lms_reporting" name="Reporting" parent="menu_lms_root" sequence="60" groups="group_lms_manager"/>
+    <menuitem id="menu_lms_order_analysis" name="Orders" parent="menu_lms_reporting" action="action_lms_order_analysis" sequence="10"/>
+    <menuitem id="menu_lms_line_analysis" name="Pieces (Damaged / Missing / Rewash)" parent="menu_lms_reporting"
+              action="action_lms_order_line_analysis" sequence="20"/>
+    <menuitem id="menu_lms_balance_report" name="Outstanding &amp; Aging" parent="menu_lms_reporting"
+              action="action_lms_balance_report" sequence="30"/>
+
+    <menuitem id="menu_lms_config" name="Configuration" parent="menu_lms_root" sequence="90" groups="group_lms_manager"/>
+    <menuitem id="menu_lms_item" name="Linen Items" parent="menu_lms_config" action="action_lms_item" sequence="10"/>
+    <menuitem id="menu_lms_service" name="Services" parent="menu_lms_config" action="action_lms_service" sequence="20"/>
+    <menuitem id="menu_lms_department" name="Departments" parent="menu_lms_config" action="action_lms_department" sequence="30"/>
+</odoo>

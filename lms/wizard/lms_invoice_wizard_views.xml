@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_invoice_wizard_form" model="ir.ui.view">
+        <field name="name">lms.invoice.wizard.form</field>
+        <field name="model">lms.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Monthly Invoicing">
+                <p class="text-muted">One consolidated invoice per customer with every uninvoiced order received in the period.</p>
+                <group>
+                    <group>
+                        <field name="period_from"/>
+                        <field name="period_to"/>
+                    </group>
+                    <group>
+                        <field name="split_by_department"/>
+                        <field name="auto_post"/>
+                    </group>
+                </group>
+                <field name="partner_ids" widget="many2many_tags" placeholder="All customers"/>
+                <footer>
+                    <button name="action_create" type="object" string="Create Invoices" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_lms_invoice_wizard" model="ir.actions.act_window">
+        <field name="name">Monthly Invoicing</field>
+        <field name="res_model">lms.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

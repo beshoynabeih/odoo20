@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Price lists from the guide (section 3) -->
+    <record id="pricelist_company_a" model="lms.pricelist">
+        <field name="name">Company A Contract</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'product_id': ref('item_bedsheet'), 'price': 12}),
+            (0, 0, {'product_id': ref('item_duvet'), 'price': 35}),
+            (0, 0, {'product_id': ref('item_duvet_cover'), 'price': 30}),
+            (0, 0, {'product_id': ref('item_pillow_case'), 'price': 5}),
+            (0, 0, {'product_id': ref('item_towel'), 'price': 8}),
+            (0, 0, {'product_id': ref('item_blanket'), 'price': 40})]"/>
+    </record>
+    <record id="pricelist_company_b" model="lms.pricelist">
+        <field name="name">Company B Contract</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'product_id': ref('item_bedsheet'), 'price': 14}),
+            (0, 0, {'product_id': ref('item_duvet'), 'price': 40}),
+            (0, 0, {'product_id': ref('item_pillow_case'), 'price': 6}),
+            (0, 0, {'product_id': ref('item_towel'), 'price': 9}),
+            (0, 0, {'product_id': ref('item_blanket'), 'price': 45})]"/>
+    </record>
+    <record id="pricelist_owner" model="lms.pricelist">
+        <field name="name">Owners</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'product_id': ref('item_bedsheet'), 'price': 18}),
+            (0, 0, {'product_id': ref('item_duvet'), 'price': 50}),
+            (0, 0, {'product_id': ref('item_pillow_case'), 'price': 8}),
+            (0, 0, {'product_id': ref('item_towel'), 'price': 12}),
+            (0, 0, {'product_id': ref('item_blanket'), 'price': 60})]"/>
+    </record>
+
+    <record id="route_north" model="lms.route">
+        <field name="name">North Coast Route</field>
+        <field name="days">Sun / Tue / Thu</field>
+    </record>
+
+    <record id="partner_company_a" model="res.partner">
+        <field name="name">Company A Housekeeping</field>
+        <field name="is_company" eval="True"/>
+        <field name="lms_customer" eval="True"/>
+        <field name="lms_customer_type">company</field>
+        <field name="lms_pricelist_id" ref="pricelist_company_a"/>
+        <field name="lms_department_id" ref="dept_housekeeping"/>
+        <field name="lms_route_id" ref="route_north"/>
+    </record>
+    <record id="partner_company_b" model="res.partner">
+        <field name="name">Company B Resorts</field>
+        <field name="is_company" eval="True"/>
+        <field name="lms_customer" eval="True"/>
+        <field name="lms_customer_type">company</field>
+        <field name="lms_pricelist_id" ref="pricelist_company_b"/>
+        <field name="lms_department_id" ref="dept_rooms"/>
+    </record>
+    <record id="partner_owner_x" model="res.partner">
+        <field name="name">Owner X</field>
+        <field name="lms_customer" eval="True"/>
+        <field name="lms_customer_type">owner</field>
+        <field name="lms_pricelist_id" ref="pricelist_owner"/>
+        <field name="lms_department_id" ref="dept_owners"/>
+    </record>
+
+    <record id="location_villa_15" model="lms.location">
+        <field name="name">Villa 15</field>
+        <field name="partner_id" ref="partner_company_a"/>
+        <field name="owner_id" ref="partner_owner_x"/>
+        <field name="department_id" ref="dept_villas"/>
+        <field name="route_id" ref="route_north"/>
+    </record>
+    <record id="location_villa_22" model="lms.location">
+        <field name="name">Villa 22</field>
+        <field name="partner_id" ref="partner_company_a"/>
+        <field name="department_id" ref="dept_villas"/>
+        <field name="route_id" ref="route_north"/>
+    </record>
+
+    <!-- Demo scenario from the guide (section 16) -->
+    <record id="order_demo_1" model="lms.order">
+        <field name="partner_id" ref="partner_company_a"/>
+        <field name="location_id" ref="location_villa_15"/>
+        <field name="bag_count">3</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'product_id': ref('item_bedsheet'), 'service_id': ref('service_wash_iron'), 'qty': 100}),
+            (0, 0, {'product_id': ref('item_pillow_case'), 'service_id': ref('service_wash_iron'), 'qty': 50}),
+            (0, 0, {'product_id': ref('item_towel'), 'service_id': ref('service_wash_dry'), 'qty': 30})]"/>
+    </record>
+
+    <record id="machine_washer_1" model="lms.machine">
+        <field name="name">Washer 1</field>
+        <field name="machine_type">washer</field>
+        <field name="capacity_kg">60</field>
+    </record>
+    <record id="machine_dryer_1" model="lms.machine">
+        <field name="name">Dryer 1</field>
+        <field name="machine_type">dryer</field>
+        <field name="capacity_kg">50</field>
+    </record>
+
+    <record id="supply_move_detergent" model="lms.supply.move">
+        <field name="product_id" ref="supply_detergent"/>
+        <field name="move_type">in</field>
+        <field name="qty">200</field>
+        <field name="unit_cost">45</field>
+    </record>
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_lms_invoice" model="ir.actions.report">
+        <field name="name">Invoice</field>
+        <field name="model">lms.invoice</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lms.report_lms_invoice</field>
+        <field name="report_file">lms.report_lms_invoice</field>
+        <field name="print_report_name">'Invoice - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_lms_invoice"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_lms_statement" model="ir.actions.report">
+        <field name="name">Customer Statement</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lms.report_lms_statement</field>
+        <field name="report_file">lms.report_lms_statement</field>
+        <field name="print_report_name">'Statement - %s' % object.name</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('group_lms_accountant'))]"/>
+    </record>
+
+    <template id="report_lms_invoice_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <strong>Bill To:</strong>
+                        <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['name', 'address', 'phone', 'vat'], 'no_marker': True}"/>
+                    </div>
+                    <div class="col-6 text-end">
+                        <h3>Invoice <span t-out="o.name"/></h3>
+                        <div>Date: <span t-field="o.date"/></div>
+                        <div t-if="o.date_due">Due: <span t-field="o.date_due"/></div>
+                        <div t-if="o.period_from or o.period_to">Period: <span t-field="o.period_from"/> → <span t-field="o.period_to"/></div>
+                        <div t-if="o.department_id">Department: <span t-out="o.department_id.name"/></div>
+                    </div>
+                </div>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Service</th>
+                            <th class="text-end">Quantity</th>
+                            <th class="text-end">Unit Price</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="l">
+                            <td t-out="l.product_id.name or l.name"/>
+                            <td t-out="l.service_id.name"/>
+                            <td class="text-end" t-out="'{:,.0f}'.format(l.qty) if l.qty == int(l.qty) else l.qty"/>
+                            <td class="text-end"><span t-field="l.price_unit"/></td>
+                            <td class="text-end"><span t-field="l.subtotal"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row">
+                    <div class="col-6">
+                        <div>Total pieces: <strong t-out="'{:,.0f}'.format(o.qty_total)"/></div>
+                        <div>Orders: <strong t-out="len(o.order_ids)"/></div>
+                    </div>
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <tr><td>Subtotal</td><td class="text-end"><span t-out="o.amount_untaxed + o.discount_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr t-if="o.discount_amount"><td>Discount</td><td class="text-end">- <span t-field="o.discount_amount"/></td></tr>
+                            <tr t-if="o.amount_tax"><td>VAT (<span t-out="'%g' % o.tax_percent"/>%)</td><td class="text-end"><span t-field="o.amount_tax"/></td></tr>
+                            <tr class="fw-bold"><td>Total</td><td class="text-end"><span t-field="o.amount_total"/></td></tr>
+                            <tr><td>Paid</td><td class="text-end"><span t-field="o.amount_paid"/></td></tr>
+                            <tr class="fw-bold"><td>Balance Due</td><td class="text-end"><span t-field="o.amount_residual"/></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <p t-if="o.notes" t-field="o.notes"/>
+                <div class="mt-3 small text-muted" t-if="o.order_ids">
+                    Orders included: <t t-out="', '.join(o.order_ids.sorted('date_received').mapped('name'))"/>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="report_lms_invoice">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="lms.report_lms_invoice_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_lms_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="invoices" t-value="o.env['lms.invoice'].search([('partner_id', 'child_of', o.id), ('state', '=', 'posted')], order='date')"/>
+                <t t-set="payments" t-value="o.env['lms.payment'].search([('partner_id', 'child_of', o.id), ('state', '=', 'posted')], order='date')"/>
+                <t t-set="moves" t-value="sorted([(i.date, i.name, 'Invoice', i.amount_total, 0.0) for i in invoices] + [(p.date, p.name, 'Payment' + (' - ' + p.invoice_id.name if p.invoice_id else ''), 0.0, p.amount) for p in payments], key=lambda m: (m[0], m[1]))"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>Customer Statement</h3>
+                        <div class="mb-3">
+                            <strong t-out="o.name"/> — <span t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                        </div>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr><th>Date</th><th>Reference</th><th>Type</th>
+                                    <th class="text-end">Debit</th><th class="text-end">Credit</th><th class="text-end">Balance</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="balance" t-value="0.0"/>
+                                <tr t-foreach="moves" t-as="m">
+                                    <t t-set="balance" t-value="balance + m[3] - m[4]"/>
+                                    <td t-out="m[0]"/>
+                                    <td t-out="m[1]"/>
+                                    <td t-out="m[2]"/>
+                                    <td class="text-end"><t t-if="m[3]" t-out="m[3]" t-options="{'widget': 'monetary', 'display_currency': o.lms_currency_id}"/></td>
+                                    <td class="text-end"><t t-if="m[4]" t-out="m[4]" t-options="{'widget': 'monetary', 'display_currency': o.lms_currency_id}"/></td>
+                                    <td class="text-end"><span t-out="balance" t-options="{'widget': 'monetary', 'display_currency': o.lms_currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="text-end fs-5 fw-bold">
+                            Outstanding: <span t-out="sum(m[3] - m[4] for m in moves)" t-options="{'widget': 'monetary', 'display_currency': o.lms_currency_id}"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_supply_move_list" model="ir.ui.view">
+        <field name="name">lms.supply.move.list</field>
+        <field name="model">lms.supply.move</field>
+        <field name="arch" type="xml">
+            <list editable="top" decoration-success="move_type == 'in'" decoration-warning="move_type == 'out'">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="move_type"/>
+                <field name="qty"/>
+                <field name="uom_id"/>
+                <field name="unit_cost"/>
+                <field name="total_cost" sum="Total"/>
+                <field name="machine_id" optional="hide"/>
+                <field name="user_id" optional="hide"/>
+                <field name="note" optional="show"/>
+                <field name="state" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_lms_supply_move_search" model="ir.ui.view">
+        <field name="name">lms.supply.move.search</field>
+        <field name="model">lms.supply.move</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <filter name="in" string="Received" domain="[('move_type', '=', 'in')]"/>
+                <filter name="out" string="Consumed" domain="[('move_type', '=', 'out')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_product" string="Supply" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_lms_supply_move_pivot" model="ir.ui.view">
+        <field name="name">lms.supply.move.pivot</field>
+        <field name="model">lms.supply.move</field>
+        <field name="arch" type="xml">
+            <pivot string="Supply Consumption">
+                <field name="product_id" type="row"/>
+                <field name="move_type" type="col"/>
+                <field name="signed_qty" type="measure"/>
+                <field name="total_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_lms_supply_move" model="ir.actions.act_window">
+        <field name="name">Stock Movements</field>
+        <field name="res_model">lms.supply.move</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+</odoo>

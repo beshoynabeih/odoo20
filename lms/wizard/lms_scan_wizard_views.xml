@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_scan_wizard_form" model="ir.ui.view">
+        <field name="name">lms.scan.wizard.form</field>
+        <field name="model">lms.scan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Scan">
+                <div class="alert alert-success" role="status" invisible="not last_message">
+                    <field name="last_message"/>
+                </div>
+                <group>
+                    <field name="mode" widget="radio" options="{'horizontal': true}"/>
+                    <field name="stage" invisible="mode != 'set'" required="mode == 'set'"/>
+                    <field name="barcode" default_focus="1" placeholder="Scan the order or bag label..."/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" hotkey="q"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_lms_scan_wizard" model="ir.actions.act_window">
+        <field name="name">Scan</field>
+        <field name="res_model">lms.scan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

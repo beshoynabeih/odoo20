@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="dept_housekeeping" model="lms.department">
+        <field name="name">Housekeeping</field>
+        <field name="code">HK</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="dept_villas" model="lms.department">
+        <field name="name">Villas</field>
+        <field name="code">VIL</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="dept_rooms" model="lms.department">
+        <field name="name">Rooms</field>
+        <field name="code">RM</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="dept_owners" model="lms.department">
+        <field name="name">Owners</field>
+        <field name="code">OWN</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="dept_company" model="lms.department">
+        <field name="name">Company Laundry</field>
+        <field name="code">CL</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="dept_personal" model="lms.department">
+        <field name="name">Personal Laundry</field>
+        <field name="code">PL</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="service_wash" model="lms.service">
+        <field name="name">Wash</field>
+        <field name="code">W</field>
+        <field name="sequence">10</field>
+        <field name="price_factor">1.0</field>
+    </record>
+    <record id="service_wash_dry" model="lms.service">
+        <field name="name">Wash + Dry</field>
+        <field name="code">WD</field>
+        <field name="sequence">20</field>
+        <field name="price_factor">1.0</field>
+    </record>
+    <record id="service_wash_iron" model="lms.service">
+        <field name="name">Wash + Iron</field>
+        <field name="code">WI</field>
+        <field name="sequence">30</field>
+        <field name="price_factor">1.0</field>
+    </record>
+    <record id="service_express" model="lms.service">
+        <field name="name">Express</field>
+        <field name="code">EXP</field>
+        <field name="sequence">40</field>
+        <field name="price_factor">1.5</field>
+        <field name="is_express" eval="True"/>
+    </record>
+    <record id="service_stain" model="lms.service">
+        <field name="name">Stain Treatment</field>
+        <field name="code">ST</field>
+        <field name="sequence">50</field>
+        <field name="price_factor">1.5</field>
+    </record>
+    <record id="service_rewash" model="lms.service">
+        <field name="name">Rewash</field>
+        <field name="code">RW</field>
+        <field name="sequence">60</field>
+        <field name="price_factor">0.0</field>
+        <field name="is_rewash" eval="True"/>
+    </record>
+    <record id="service_special" model="lms.service">
+        <field name="name">Special Treatment</field>
+        <field name="code">SP</field>
+        <field name="sequence">70</field>
+        <field name="price_factor">2.0</field>
+    </record>
+    <record id="item_bedsheet" model="product.product">
+        <field name="name">Bedsheet</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">15</field>
+    </record>
+    <record id="item_duvet_cover" model="product.product">
+        <field name="name">Duvet Cover</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">40</field>
+    </record>
+    <record id="item_duvet" model="product.product">
+        <field name="name">Duvet</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">45</field>
+    </record>
+    <record id="item_pillow_case" model="product.product">
+        <field name="name">Pillow Case</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">6</field>
+    </record>
+    <record id="item_towel" model="product.product">
+        <field name="name">Towel</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">10</field>
+    </record>
+    <record id="item_blanket" model="product.product">
+        <field name="name">Blanket</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">50</field>
+    </record>
+    <record id="item_mattress_protector" model="product.product">
+        <field name="name">Mattress Protector</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">30</field>
+    </record>
+    <record id="item_curtain" model="product.product">
+        <field name="name">Curtain</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">35</field>
+    </record>
+    <record id="item_sofa_cover" model="product.product">
+        <field name="name">Sofa Cover</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">40</field>
+    </record>
+    <record id="item_cushion_cover" model="product.product">
+        <field name="name">Cushion Cover</field>
+        <field name="lms_type">linen</field>
+        <field name="type">service</field>
+        <field name="list_price">8</field>
+    </record>
+    <record id="supply_detergent" model="product.product">
+        <field name="name">Detergent</field>
+        <field name="lms_type">supply</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_litre"/>
+        <field name="lms_min_qty">10</field>
+    </record>
+    <record id="supply_softener" model="product.product">
+        <field name="name">Softener</field>
+        <field name="lms_type">supply</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_litre"/>
+        <field name="lms_min_qty">10</field>
+    </record>
+    <record id="supply_bleach" model="product.product">
+        <field name="name">Bleach</field>
+        <field name="lms_type">supply</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_litre"/>
+        <field name="lms_min_qty">10</field>
+    </record>
+    <record id="supply_stain_remover" model="product.product">
+        <field name="name">Stain Remover</field>
+        <field name="lms_type">supply</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_litre"/>
+        <field name="lms_min_qty">5</field>
+    </record>
+    <record id="supply_packaging" model="product.product">
+        <field name="name">Packaging Film</field>
+        <field name="lms_type">supply</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="lms_min_qty">100</field>
+    </record>
+    <record id="supply_laundry_bag" model="product.product">
+        <field name="name">Laundry Bags</field>
+        <field name="lms_type">supply</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="lms_min_qty">50</field>
+    </record>
+    <record id="supply_barcode_label" model="product.product">
+        <field name="name">Barcode Labels</field>
+        <field name="lms_type">supply</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="lms_min_qty">500</field>
+    </record>
+</odoo>

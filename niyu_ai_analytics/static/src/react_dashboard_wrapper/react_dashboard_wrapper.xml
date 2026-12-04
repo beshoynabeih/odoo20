@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<templates xml:space="preserve">
-    <t t-name="niyu_ai_analytics.ReactDashboardWrapper" owl="1">
-        <div class="niyu-dashboard-showcase h-100" t-ref="root"/>
-    </t>
-</templates>

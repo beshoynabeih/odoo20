@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_route_list" model="ir.ui.view">
+        <field name="name">lms.route.list</field>
+        <field name="model">lms.route</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="driver_id"/>
+                <field name="vehicle"/>
+                <field name="days"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_lms_route_form" model="ir.ui.view">
+        <field name="name">lms.route.form</field>
+        <field name="model">lms.route</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. North Coast Route"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="driver_id"/>
+                            <field name="vehicle"/>
+                        </group>
+                        <group>
+                            <field name="days"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Locations" name="locations">
+                            <field name="location_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="owner_id"/>
+                                    <field name="address"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Customers" name="customers">
+                            <field name="partner_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="phone"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_lms_route" model="ir.actions.act_window">
+        <field name="name">Routes</field>
+        <field name="res_model">lms.route</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_lms_trip_list" model="ir.ui.view">
+        <field name="name">lms.trip.list</field>
+        <field name="model">lms.trip</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'progress'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="trip_type"/>
+                <field name="route_id"/>
+                <field name="driver_id"/>
+                <field name="stop_count" string="Stops"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'progress'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_lms_trip_form" model="ir.ui.view">
+        <field name="name">lms.trip.form</field>
+        <field name="model">lms.trip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_stops" type="object" string="Load Stops" class="btn-primary"
+                            invisible="state != 'draft' or stop_count"/>
+                    <button name="action_start" type="object" string="Start Trip" class="btn-primary"
+                            invisible="state != 'draft' or not stop_count"/>
+                    <button name="action_load_stops" type="object" string="Reload Stops" invisible="state != 'draft' or not stop_count"/>
+                    <button name="action_done" type="object" string="Finish Trip" class="btn-primary" invisible="state != 'progress'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancel')"/>
+                    <button name="action_draft" type="object" string="Reset" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="trip_type" widget="radio" options="{'horizontal': true}" readonly="state != 'draft'"/>
+                            <field name="route_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="driver_id"/>
+                        </group>
+                    </group>
+                    <field name="stop_ids" readonly="state in ('done', 'cancel')">
+                        <list editable="bottom" decoration-success="state == 'done'" decoration-danger="state == 'failed'">
+                            <field name="trip_type" column_invisible="True"/>
+                            <field name="sequence" widget="handle"/>
+                            <field name="partner_id"/>
+                            <field name="location_id"/>
+                            <field name="order_id"/>
+                            <field name="bag_count"/>
+                            <field name="contact_name"/>
+                            <field name="note" optional="hide"/>
+                            <field name="time_done" optional="show"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'"/>
+                            <button name="action_done" type="object" icon="fa-check" title="Done" invisible="state != 'pending'"/>
+                            <button name="action_failed" type="object" icon="fa-times" title="Failed" invisible="state != 'pending'"/>
+                            <button name="action_create_order" type="object" icon="fa-plus-square" title="Create Order"
+                                    invisible="trip_type != 'pickup' or order_id"/>
+                        </list>
+                    </field>
+                    <field name="stop_count" invisible="1"/>
+                    <field name="notes" placeholder="Notes..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_lms_trip_search" model="ir.ui.view">
+        <field name="name">lms.trip.search</field>
+        <field name="model">lms.trip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="route_id"/>
+                <field name="driver_id"/>
+                <filter name="my" string="My Trips" domain="[('driver_id', '=', uid)]"/>
+                <filter name="today" string="Today" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="active_trips" string="Open" domain="[('state', 'in', ('draft', 'progress'))]"/>
+                <separator/>
+                <filter name="pickup" string="Pickup" domain="[('trip_type', '=', 'pickup')]"/>
+                <filter name="delivery" string="Delivery" domain="[('trip_type', '=', 'delivery')]"/>
+                <group>
+                    <filter name="group_route" string="Route" context="{'group_by': 'route_id'}"/>
+                    <filter name="group_driver" string="Driver" context="{'group_by': 'driver_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_lms_trip" model="ir.actions.act_window">
+        <field name="name">Pickup &amp; Delivery Trips</field>
+        <field name="res_model">lms.trip</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_trips': 1}</field>
+    </record>
+</odoo>

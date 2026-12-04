@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_lms_order_receipt" model="ir.actions.report">
+        <field name="name">Receipt (Thermal)</field>
+        <field name="model">lms.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lms.report_lms_order_receipt</field>
+        <field name="report_file">lms.report_lms_order_receipt</field>
+        <field name="print_report_name">'Receipt - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_lms_thermal"/>
+        <field name="binding_model_id" ref="model_lms_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_lms_order_labels" model="ir.actions.report">
+        <field name="name">Bag Labels</field>
+        <field name="model">lms.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lms.report_lms_order_labels</field>
+        <field name="report_file">lms.report_lms_order_labels</field>
+        <field name="print_report_name">'Labels - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_lms_label"/>
+        <field name="binding_model_id" ref="model_lms_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_lms_order_receipt">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="font-size: 11px;">
+                    <div class="text-center">
+                        <strong style="font-size: 14px;" t-out="o.company_id.name"/>
+                        <div t-if="o.company_id.phone" t-out="o.company_id.phone"/>
+                        <hr class="my-1"/>
+                        <strong>RECEIVING RECEIPT</strong>
+                        <div t-field="o.name" t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 400, 'height': 70, 'img_style': 'width:100%;height:45px;'}"/>
+                        <div t-out="o.name" style="font-size: 13px; font-weight: bold;"/>
+                    </div>
+                    <table class="table table-sm table-borderless mb-1">
+                        <tr><td>Date</td><td class="text-end"><span t-field="o.date_received"/></td></tr>
+                        <tr><td>Customer</td><td class="text-end" t-out="o.partner_id.name"/></tr>
+                        <tr t-if="o.location_id"><td>Location</td><td class="text-end" t-out="o.location_id.name"/></tr>
+                        <tr t-if="o.owner_id"><td>Owner</td><td class="text-end" t-out="o.owner_id.name"/></tr>
+                        <tr><td>Bags</td><td class="text-end" t-out="o.bag_count"/></tr>
+                        <tr t-if="o.date_due"><td>Due</td><td class="text-end"><span t-field="o.date_due"/></td></tr>
+                        <tr t-if="o.is_express"><td colspan="2" class="text-center"><strong>*** EXPRESS ***</strong></td></tr>
+                    </table>
+                    <table class="table table-sm mb-1">
+                        <thead>
+                            <tr><th>Item</th><th class="text-end">Qty</th><th class="text-end">Amount</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="o.line_ids" t-as="l">
+                                <td><span t-out="l.product_id.name"/><br/><small class="text-muted" t-out="l.service_id.name"/></td>
+                                <td class="text-end" t-out="'%g' % l.qty"/>
+                                <td class="text-end"><span t-field="l.subtotal"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-borderless">
+                        <tr><td>Total pieces</td><td class="text-end" t-out="'%g' % o.qty_total"/></tr>
+                        <tr><td><strong>Total</strong></td><td class="text-end"><strong t-field="o.amount_total"/></td></tr>
+                    </table>
+                    <div class="text-center mt-2">Received by: <span t-out="o.received_by_id.name"/></div>
+                    <div class="text-center mt-3">Signature: ______________</div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_lms_order_labels">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <t t-foreach="o._bag_labels()" t-as="bag">
+                    <div class="page" style="page-break-after: always; font-size: 12px;">
+                        <div class="d-flex justify-content-between">
+                            <strong t-out="o.partner_id.name"/>
+                            <strong><span t-out="bag['index']"/> / <span t-out="bag['count']"/></strong>
+                        </div>
+                        <div t-if="o.location_id" t-out="o.location_id.name"/>
+                        <div class="text-center">
+                            <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=120' % bag['code']"
+                                 style="width: 100%; height: 22mm;"/>
+                            <div style="font-size: 14px; font-weight: bold;" t-out="bag['code']"/>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span t-field="o.date_received" t-options="{'widget': 'date'}"/>
+                            <span t-if="o.is_express"><strong>EXPRESS</strong></span>
+                            <span><span t-out="'%g' % o.qty_total"/> pcs</span>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

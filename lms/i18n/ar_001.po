@@ -1,0 +1,3029 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* lms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-20 11:19+0000\n"
+"PO-Revision-Date: 2026-10-14 15:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/wizard/lms_scan_wizard.py:0
+msgid "%(order)s → %(stage)s"
+msgstr "%(order)s ← %(stage)s"
+
+#. module: lms
+#: model:ir.actions.report,print_report_name:lms.action_report_lms_invoice
+msgid "'Invoice - %s' % object.name"
+msgstr "'فاتورة - %s' % object.name"
+
+#. module: lms
+#: model:ir.actions.report,print_report_name:lms.action_report_lms_order_labels
+msgid "'Labels - %s' % object.name"
+msgstr "'ملصقات - %s' % object.name"
+
+#. module: lms
+#: model:ir.actions.report,print_report_name:lms.action_report_lms_payment
+msgid "'Payment - %s' % object.name"
+msgstr "'دفعة - %s' % object.name"
+
+#. module: lms
+#: model:ir.actions.report,print_report_name:lms.action_report_lms_order_receipt
+msgid "'Receipt - %s' % object.name"
+msgstr "'إيصال - %s' % object.name"
+
+#. module: lms
+#: model:ir.actions.report,print_report_name:lms.action_report_lms_statement
+msgid "'Statement - %s' % object.name"
+msgstr "'كشف حساب - %s' % object.name"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "(Same"
+msgstr "(نفس"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid ") and"
+msgstr ") و"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_balance_report__aging__1_30
+msgid "1-30 days"
+msgstr "1-30 يوم"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_balance_report__aging__2_60
+msgid "31-60 days"
+msgstr "31-60 يوم"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_balance_report__aging__3_90
+msgid "61-90 days"
+msgstr "61-90 يوم"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_balance_report__aging__4_older
+msgid "90+ days"
+msgstr "أكثر من 90 يوم"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "<i class=\"fa fa-fw me-1 fa-envelope text-primary\" title=\"Email\"/>"
+msgstr ""
+"<i class=\"fa fa-fw me-1 fa-envelope text-primary\" title=\"البريد "
+"الإلكتروني\"/>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "<i class=\"fa fa-fw me-1 fa-phone text-primary\" title=\"Phone\"/>"
+msgstr "<i class=\"fa fa-fw me-1 fa-phone text-primary\" title=\"الهاتف\"/>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "<span class=\"o_stat_text\">Invoice</span>"
+msgstr "<span class=\"o_stat_text\">الفاتورة</span>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "<span invisible=\"not is_company\">Address</span>"
+msgstr "<span invisible=\"not is_company\">العنوان</span>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "<strong>*** EXPRESS ***</strong>"
+msgstr "<strong>*** مستعجل ***</strong>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "<strong>Bill To:</strong>"
+msgstr "<strong>فاتورة إلى:</strong>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_labels
+msgid "<strong>EXPRESS</strong>"
+msgstr "<strong>مستعجل</strong>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "<strong>RECEIVING RECEIPT</strong>"
+msgstr "<strong>إيصال استلام</strong>"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "<strong>Total</strong>"
+msgstr "<strong>الإجمالي</strong>"
+
+#. module: lms
+#: model:res.groups,name:lms.group_lms_accountant
+msgid "Accountant"
+msgstr "محاسب"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_needaction
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_needaction
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_needaction
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_needaction
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_needaction
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_needaction
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_needaction
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__active
+#: model:ir.model.fields,field_description:lms.field_lms_location__active
+#: model:ir.model.fields,field_description:lms.field_lms_machine__active
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__active
+#: model:ir.model.fields,field_description:lms.field_lms_route__active
+#: model:ir.model.fields,field_description:lms.field_lms_service__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_ids
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_ids
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_exception_decoration
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_exception_decoration
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_state
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_state
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_type_icon
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_type_icon
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "Add the received items to order %s first."
+msgstr "أضف الأصناف المستلمة إلى الطلب %s أولاً."
+
+#. module: lms
+#: model_terms:ir.actions.act_window,help:lms.action_lms_customer
+msgid "Add your first laundry customer"
+msgstr "أضف أول عميل للمغسلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_location__address
+msgid "Address"
+msgstr "العنوان"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__aging
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_balance_report_pivot
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_balance_report_search
+msgid "Aging"
+msgstr "أعمار الديون"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_product_product__lms_min_qty
+#: model:ir.model.fields,help:lms.field_product_template__lms_min_qty
+msgid "Alert when supply stock drops below this quantity."
+msgstr "تنبيه عندما ينخفض مخزون المستلزم عن هذه الكمية."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_wizard_form
+msgid "All customers"
+msgstr "كل العملاء"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_form
+msgid "All services"
+msgstr "كل الخدمات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_payment__amount
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_scan_wizard_form
+msgid "Apply"
+msgstr "تطبيق"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_route_form
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_attachment_count
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_attachment_count
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_attachment_count
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_attachment_count
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_attachment_count
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_attachment_count
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_attachment_count
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: lms
+#: model:ir.actions.report,name:lms.action_report_lms_order_labels
+msgid "Bag Labels"
+msgstr "ملصقات الأكياس"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__bag_count
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__bag_count
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "Bags"
+msgstr "الأكياس"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_balance
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_balance
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Balance Due"
+msgstr "الرصيد المستحق"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_payment__method__bank
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_location__barcode
+msgid "Barcode"
+msgstr "الباركود"
+
+#. module: lms
+#: model:product.template,name:lms.supply_barcode_label_product_template
+msgid "Barcode Labels"
+msgstr "ملصقات باركود"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_list
+msgid "Base Price"
+msgstr "السعر الأساسي"
+
+#. module: lms
+#: model:product.template,name:lms.item_bedsheet_product_template
+msgid "Bedsheet"
+msgstr "ملاية سرير"
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_billing
+msgid "Billing"
+msgstr "الفواتير والتحصيل"
+
+#. module: lms
+#: model:product.template,name:lms.item_blanket_product_template
+msgid "Blanket"
+msgstr "بطانية"
+
+#. module: lms
+#: model:product.template,name:lms.supply_bleach_product_template
+msgid "Bleach"
+msgstr "مبيض (كلور)"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__brand
+msgid "Brand"
+msgstr "الماركة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__user_id
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__user_id
+msgid "By"
+msgstr "بواسطة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_wizard_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_invoice.py:0
+msgid "Cancel the payments of %s first."
+msgstr "قم بإلغاء مدفوعات %s أولاً."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid ""
+"Cancel this invoice? Its orders will become available for invoicing again."
+msgstr "إلغاء هذه الفاتورة؟ ستصبح طلباتها متاحة للفوترة مرة أخرى."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Cancel this order?"
+msgstr "إلغاء هذا الطلب؟"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__cancelled
+#: model:ir.model.fields.selection,name:lms.selection__lms_invoice__state__cancel
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__state__cancel
+#: model:ir.model.fields.selection,name:lms.selection__lms_payment__state__cancel
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip__state__cancel
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_kanban
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__capacity_kg
+msgid "Capacity (kg)"
+msgstr "السعة (كجم)"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_payment__method__cash
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_location__location_type__chalet
+msgid "Chalet"
+msgstr "شاليه"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_payment__method__cheque
+msgid "Cheque"
+msgstr "شيك"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/wizard/lms_scan_wizard.py:0
+msgid "Choose the stage to set."
+msgstr "اختر المرحلة المطلوبة."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "City"
+msgstr "المدينة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_scan_wizard_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__code
+#: model:ir.model.fields,field_description:lms.field_lms_machine__code
+#: model:ir.model.fields,field_description:lms.field_lms_service__code
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_form
+msgid "Code"
+msgstr "الكود"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__color
+#: model:ir.model.fields,field_description:lms.field_lms_order__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: lms
+#: model:ir.model,name:lms.model_res_company
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_search
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: lms
+#: model_terms:ir.actions.act_window,help:lms.action_lms_customer
+msgid "Companies (housekeeping), owners of villas/chalets and individuals."
+msgstr "الشركات (هاوس كيبينج)، ملاك الفيلات/الشاليهات، والأفراد."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__company_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__company_id
+#: model:ir.model.fields,field_description:lms.field_lms_payment__company_id
+#: model:ir.model.fields.selection,name:lms.selection__res_partner__lms_customer_type__company
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Company"
+msgstr "الشركة"
+
+#. module: lms
+#: model:lms.department,name:lms.dept_company
+msgid "Company Laundry"
+msgstr "غسيل الشركة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Company Name..."
+msgstr "اسم الشركة..."
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__auto_post
+msgid "Confirm Invoices"
+msgstr "تأكيد الفواتير"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_invoice__state__posted
+#: model:ir.model.fields.selection,name:lms.selection__lms_payment__state__posted
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_search
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_move_search
+msgid "Consumed"
+msgstr "مستهلك"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_supply_move__move_type__out
+msgid "Consumption"
+msgstr "استهلاك"
+
+#. module: lms
+#: model:ir.model,name:lms.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__contract_ref
+msgid "Contract Reference"
+msgstr "مرجع العقد"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_maintenance__maintenance_type__corrective
+msgid "Corrective / Repair"
+msgstr "تصحيحية / إصلاح"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__cost
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Country"
+msgstr "الدولة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Create"
+msgstr "إنشاء"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_invoice_wizard
+msgid "Create Consolidated Invoices"
+msgstr "إنشاء فواتير مجمعة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_wizard_form
+msgid "Create Invoices"
+msgstr "إنشاء الفواتير"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Create Order"
+msgstr "إنشاء طلب"
+
+#. module: lms
+#: model_terms:ir.actions.act_window,help:lms.action_lms_invoice
+msgid "Create a consolidated invoice"
+msgstr "أنشئ فاتورة مجمعة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_location__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_machine__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_order__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_payment__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_route__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_service__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_trip__create_uid
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_location__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_machine__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_order__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_payment__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_route__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_service__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_trip__create_date
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+msgid "Credit"
+msgstr "دائن"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_credit_limit
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_credit_limit
+msgid "Credit Limit"
+msgstr "حد الائتمان"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_payment__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__currency_id
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: lms
+#: model:product.template,name:lms.item_curtain_product_template
+msgid "Curtain"
+msgstr "ستارة"
+
+#. module: lms
+#: model:product.template,name:lms.item_cushion_cover_product_template
+msgid "Cushion Cover"
+msgstr "كيس خدادية"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__partner_id
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__partner_id
+#: model:ir.model.fields,field_description:lms.field_lms_location__partner_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__partner_id
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__partner_id
+#: model:ir.model.fields,field_description:lms.field_lms_payment__partner_id
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__partner_id
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_balance_report_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "Customer Balance"
+msgstr "رصيد العميل"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_balance_report
+msgid "Customer Balance & Aging"
+msgstr "أرصدة العملاء وأعمار الديون"
+
+#. module: lms
+#: model:ir.actions.report,name:lms.action_report_lms_statement
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+msgid "Customer Statement"
+msgstr "كشف حساب العميل"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_search
+msgid "Customer Type"
+msgstr "نوع العميل"
+
+#. module: lms
+#: model_terms:ir.actions.act_window,help:lms.action_lms_order
+msgid ""
+"Customer → Location / Villa → Items → Production → QC → Delivery → Invoice."
+msgstr ""
+"العميل ← الموقع / الفيلا ← الأصناف ← التشغيل ← الجودة ← التسليم ← الفاتورة."
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_customer
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_route__partner_ids
+#: model:ir.ui.menu,name:lms.menu_lms_customer
+#: model:ir.ui.menu,name:lms.menu_lms_customers
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_route_form
+msgid "Customers"
+msgstr "العملاء"
+
+#. module: lms
+#: model:res.groups,comment:lms.group_lms_reception
+msgid "Customers, orders, prices and payments."
+msgstr "العملاء والطلبات والأسعار والمدفوعات."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__cycles
+msgid "Cycles"
+msgstr "الدورات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__qty_damaged
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__qty_damaged
+msgid "Damaged"
+msgstr "تالف"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "Damaged + missing cannot exceed received quantity (%s)."
+msgstr "التالف + الناقص لا يمكن أن يتجاوز الكمية المستلمة (%s)."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Damaged / Missing / Rewash"
+msgstr "تالف / ناقص / إعادة غسيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__date
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__date
+#: model:ir.model.fields,field_description:lms.field_lms_payment__date
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__date
+#: model:ir.model.fields,field_description:lms.field_lms_trip__date
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_move_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Date:"
+msgstr "التاريخ:"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_route__days
+msgid "Days"
+msgstr "الأيام"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__days_overdue
+msgid "Days Overdue"
+msgstr "أيام التأخير"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+msgid "Debit"
+msgstr "مدين"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_department_id
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_department_id
+msgid "Default Department"
+msgstr "القسم الافتراضي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_route__driver_id
+msgid "Default Driver"
+msgstr "السائق الافتراضي"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_supply_move__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "وحدة القياس الافتراضية المستخدمة في كل عمليات المخزون."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Deliver"
+msgstr "تسليم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__qty_delivered
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__stage__delivered
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__state__done
+#: model:ir.model.fields.selection,name:lms.selection__lms_scan_wizard__stage__delivered
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Delivered"
+msgstr "تم التسليم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__date_delivered
+msgid "Delivered On"
+msgstr "تاريخ التسليم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__qty_delivered
+msgid "Delivered Pieces"
+msgstr "القطع المسلمة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__delivered_to
+msgid "Delivered To"
+msgstr "تم التسليم إلى"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip__trip_type__delivery
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "Delivery"
+msgstr "التوصيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_route_id
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_route_id
+msgid "Delivery Route"
+msgstr "خط التوصيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__department_id
+#: model:ir.model.fields,field_description:lms.field_lms_location__department_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__department_id
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Department"
+msgstr "القسم"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Department:"
+msgstr "القسم:"
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_department
+msgid "Departments"
+msgstr "الأقسام"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_department
+msgid "Departments / Cost Centers"
+msgstr "الأقسام / مراكز التكلفة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__name
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_maintenance_form
+msgid "Description..."
+msgstr "الوصف..."
+
+#. module: lms
+#: model:product.template,name:lms.supply_detergent_product_template
+msgid "Detergent"
+msgstr "منظف"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__discount_amount
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Discount"
+msgstr "الخصم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_department__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_location__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_machine__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_order__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_payment__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_route__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_service__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_trip__display_name
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__display_name
+#: model:ir.model.fields,field_description:lms.field_product_product__display_name
+#: model:ir.model.fields,field_description:lms.field_product_template__display_name
+#: model:ir.model.fields,field_description:lms.field_res_company__display_name
+#: model:ir.model.fields,field_description:lms.field_res_partner__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_maintenance__state__done
+#: model:ir.model.fields.selection,name:lms.selection__lms_supply_move__state__done
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip__state__done
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip_stop__state__done
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_maintenance_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Done"
+msgstr "تم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__time_done
+msgid "Done At"
+msgstr "وقت الإنجاز"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_invoice__state__draft
+#: model:ir.model.fields.selection,name:lms.selection__lms_payment__state__draft
+#: model:ir.model.fields.selection,name:lms.selection__lms_supply_move__state__draft
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip__driver_id
+#: model:res.groups,name:lms.group_lms_driver
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "Driver"
+msgstr "سائق"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__machine_type__dryer
+msgid "Dryer"
+msgstr "مجفف"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "Due"
+msgstr "الاستحقاق"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__date_due
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__date_due
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__date_due
+msgid "Due On"
+msgstr "موعد التسليم"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Due:"
+msgstr "الاستحقاق:"
+
+#. module: lms
+#: model:product.template,name:lms.item_duvet_product_template
+msgid "Duvet"
+msgstr "لحاف"
+
+#. module: lms
+#: model:product.template,name:lms.item_duvet_cover_product_template
+msgid "Duvet Cover"
+msgstr "كيس لحاف"
+
+#. module: lms
+#: model:ir.model.constraint,message:lms.constraint_lms_pricelist_line_line_uniq
+msgid "Each item/service can only appear once per price list."
+msgstr "كل صنف/خدمة يظهر مرة واحدة فقط في قائمة الأسعار."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__is_express
+#: model:ir.model.fields,field_description:lms.field_lms_service__is_express
+#: model:lms.service,name:lms.service_express
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_kanban
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Express"
+msgstr "مستعجل"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip_stop__state__failed
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Failed"
+msgstr "فشل"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Finish Trip"
+msgstr "إنهاء الرحلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_follower_ids
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_follower_ids
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_follower_ids
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_follower_ids
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_follower_ids
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_follower_ids
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_follower_ids
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_partner_ids
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__activity_type_icon
+#: model:ir.model.fields,help:lms.field_lms_machine__activity_type_icon
+#: model:ir.model.fields,help:lms.field_lms_order__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "For Invoice"
+msgstr "عن الفاتورة"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_supply_move__qty
+msgid "For adjustments use a negative quantity to decrease stock."
+msgstr "في التسويات استخدم كمية سالبة لتقليل المخزون."
+
+#. module: lms
+#: model:res.groups,comment:lms.group_lms_manager
+msgid "Full access, configuration and reports."
+msgstr "صلاحيات كاملة والإعدادات والتقارير."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__has_issue
+msgid "Has Issues"
+msgstr "به مشاكل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__has_message
+#: model:ir.model.fields,field_description:lms.field_lms_location__has_message
+#: model:ir.model.fields,field_description:lms.field_lms_machine__has_message
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__has_message
+#: model:ir.model.fields,field_description:lms.field_lms_order__has_message
+#: model:ir.model.fields,field_description:lms.field_lms_payment__has_message
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__has_message
+#: model:ir.model.fields,field_description:lms.field_lms_trip__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__counter
+msgid "Hour / Cycle Counter"
+msgstr "عداد الساعات / الدورات"
+
+#. module: lms
+#: model:lms.department,name:lms.dept_housekeeping
+msgid "Housekeeping"
+msgstr "هاوس كيبينج"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__id
+#: model:ir.model.fields,field_description:lms.field_lms_department__id
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__id
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__id
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__id
+#: model:ir.model.fields,field_description:lms.field_lms_location__id
+#: model:ir.model.fields,field_description:lms.field_lms_machine__id
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__id
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__id
+#: model:ir.model.fields,field_description:lms.field_lms_order__id
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__id
+#: model:ir.model.fields,field_description:lms.field_lms_payment__id
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__id
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__id
+#: model:ir.model.fields,field_description:lms.field_lms_route__id
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__id
+#: model:ir.model.fields,field_description:lms.field_lms_service__id
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__id
+#: model:ir.model.fields,field_description:lms.field_lms_trip__id
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__id
+#: model:ir.model.fields,field_description:lms.field_product_product__id
+#: model:ir.model.fields,field_description:lms.field_product_template__id
+#: model:ir.model.fields,field_description:lms.field_res_company__id
+#: model:ir.model.fields,field_description:lms.field_res_partner__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_exception_icon
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_exception_icon
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__activity_exception_icon
+#: model:ir.model.fields,help:lms.field_lms_machine__activity_exception_icon
+#: model:ir.model.fields,help:lms.field_lms_order__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة لتمييز نشاط استثنائي."
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__message_needaction
+#: model:ir.model.fields,help:lms.field_lms_location__message_needaction
+#: model:ir.model.fields,help:lms.field_lms_machine__message_needaction
+#: model:ir.model.fields,help:lms.field_lms_maintenance__message_needaction
+#: model:ir.model.fields,help:lms.field_lms_order__message_needaction
+#: model:ir.model.fields,help:lms.field_lms_payment__message_needaction
+#: model:ir.model.fields,help:lms.field_lms_pricelist__message_needaction
+#: model:ir.model.fields,help:lms.field_lms_trip__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، فهناك رسائل جديدة تحتاج لانتباهك."
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__message_has_error
+#: model:ir.model.fields,help:lms.field_lms_location__message_has_error
+#: model:ir.model.fields,help:lms.field_lms_machine__message_has_error
+#: model:ir.model.fields,help:lms.field_lms_maintenance__message_has_error
+#: model:ir.model.fields,help:lms.field_lms_order__message_has_error
+#: model:ir.model.fields,help:lms.field_lms_payment__message_has_error
+#: model:ir.model.fields,help:lms.field_lms_pricelist__message_has_error
+#: model:ir.model.fields,help:lms.field_lms_trip__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، فبعض الرسائل بها خطأ في التوصيل."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_maintenance__state__progress
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__state__open
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__res_partner__lms_customer_type__individual
+msgid "Individual"
+msgstr "فرد"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_search
+msgid "Individuals"
+msgstr "الأفراد"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Internal notes..."
+msgstr "ملاحظات داخلية..."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_supply_move__move_type__adjust
+msgid "Inventory Adjustment"
+msgstr "تسوية مخزون"
+
+#. module: lms
+#: model:ir.actions.report,name:lms.action_report_lms_invoice
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__invoice_id
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__invoice_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__invoice_id
+#: model:ir.model.fields,field_description:lms.field_lms_payment__invoice_id
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "Invoice Balance"
+msgstr "رصيد الفاتورة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__date
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__date
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_search
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__invoice_state
+msgid "Invoice State"
+msgstr "حالة الفوترة"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__invoice_state__invoiced
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Invoiced"
+msgstr "مفوتر"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_invoice
+#: model:ir.ui.menu,name:lms.menu_lms_invoice
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: lms
+#: model:res.groups,comment:lms.group_lms_accountant
+msgid "Invoices, payments and outstanding balances."
+msgstr "الفواتير والمدفوعات والأرصدة المستحقة."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__machine_type__ironer
+msgid "Ironer / Flatwork"
+msgstr "مكواة / كالندر"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_is_follower
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_is_follower
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_is_follower
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_is_follower
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_is_follower
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_is_follower
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_is_follower
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_kanban
+msgid "Issue"
+msgstr "مشكلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__product_id
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__product_id
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__product_id
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_search
+msgid "Item"
+msgstr "الصنف"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__line_ids
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Items"
+msgstr "الأصناف"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Labels"
+msgstr "الملصقات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__last_counter
+msgid "Last Counter"
+msgstr "آخر قراءة عداد"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__last_maintenance
+msgid "Last Maintenance"
+msgstr "آخر صيانة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__last_message
+msgid "Last Message"
+msgstr "آخر رسالة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_location__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_machine__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_order__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_payment__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_route__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_service__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_trip__write_uid
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_location__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_machine__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_order__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_payment__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_route__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_service__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_trip__write_date
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: lms
+#: model:ir.module.category,name:lms.module_category_lms
+#: model:ir.ui.menu,name:lms.menu_lms_root
+#: model:res.groups.privilege,name:lms.res_groups_privilege_lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Laundry"
+msgstr "المغسلة"
+
+#. module: lms
+#: model:product.template,name:lms.supply_laundry_bag_product_template
+msgid "Laundry Bags"
+msgstr "أكياس غسيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_customer
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_customer
+msgid "Laundry Customer"
+msgstr "عميل مغسلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_customer_type
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_customer_type
+msgid "Laundry Customer Type"
+msgstr "نوع عميل المغسلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_department
+msgid "Laundry Department / Cost Center"
+msgstr "قسم المغسلة / مركز التكلفة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_invoice
+msgid "Laundry Invoice"
+msgstr "فاتورة المغسلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_invoice_line
+msgid "Laundry Invoice Line"
+msgstr "بند فاتورة المغسلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_location
+msgid "Laundry Location (Villa / Room / Unit)"
+msgstr "موقع المغسلة (فيلا / غرفة / وحدة)"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_machine
+msgid "Laundry Machine"
+msgstr "ماكينة المغسلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_order
+msgid "Laundry Order"
+msgstr "طلب غسيل"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_order_line
+msgid "Laundry Order Line"
+msgstr "بند طلب الغسيل"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_payment
+msgid "Laundry Payment"
+msgstr "دفعة المغسلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_pricelist_id
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_pricelist_id
+msgid "Laundry Price List"
+msgstr "قائمة أسعار المغسلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_pricelist
+msgid "Laundry Price List / Contract"
+msgstr "قائمة أسعار / عقد المغسلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_pricelist_line
+msgid "Laundry Price List Line"
+msgstr "بند قائمة أسعار المغسلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_service
+msgid "Laundry Service"
+msgstr "خدمة المغسلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_product_product__lms_type
+#: model:ir.model.fields,field_description:lms.field_product_template__lms_type
+msgid "Laundry Type"
+msgstr "نوع الصنف"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_company__lms_tax_percent
+msgid "Laundry VAT %"
+msgstr "ضريبة القيمة المضافة للمغسلة %"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_pricelist_line__service_id
+msgid ""
+"Leave empty to apply to every service (scaled by the service price factor)."
+msgstr "اتركه فارغاً ليطبق على كل الخدمات (مضروباً في معامل سعر الخدمة)."
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice_wizard__partner_ids
+msgid "Leave empty to invoice every customer with uninvoiced orders."
+msgstr "اتركه فارغاً لفوترة كل العملاء الذين لديهم طلبات غير مفوترة."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__product_template__lms_type__linen
+msgid "Linen Item"
+msgstr "صنف مفروشات"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_item
+#: model:ir.ui.menu,name:lms.menu_lms_item
+msgid "Linen Items"
+msgstr "أصناف المفروشات"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_product_product__lms_type
+#: model:ir.model.fields,help:lms.field_product_template__lms_type
+msgid ""
+"Linen items are washed for customers, supplies are consumed by the laundry."
+msgstr "أصناف المفروشات تُغسل للعملاء، والمستلزمات تستهلكها المغسلة."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__line_ids
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Lines"
+msgstr "البنود"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_currency_id
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_currency_id
+msgid "Lms Currency"
+msgstr "عملة المغسلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__load_kg
+msgid "Load (kg)"
+msgstr "الحمولة (كجم)"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Load Orders"
+msgstr "تحميل الطلبات"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Load Stops"
+msgstr "تحميل المحطات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__location_id
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Location"
+msgstr "الموقع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__location_id
+msgid "Location / Villa"
+msgstr "الموقع / الفيلا"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_location__location_type
+msgid "Location Type"
+msgstr "نوع الموقع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_route__location_ids
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_location_ids
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_location_ids
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_route_form
+msgid "Locations"
+msgstr "المواقع"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_location
+#: model:ir.ui.menu,name:lms.menu_lms_location
+msgid "Locations / Villas"
+msgstr "المواقع / الفيلات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_product_product__lms_below_min
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_search
+msgid "Low Stock"
+msgstr "مخزون منخفض"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__machine_id
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__machine_id
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__machine_id
+msgid "Machine"
+msgstr "الماكينة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_maintenance
+msgid "Machine Maintenance"
+msgstr "صيانة الماكينات"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_machine_reading
+msgid "Machine Reading"
+msgstr "قراءة الماكينة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__machine_type
+msgid "Machine Type"
+msgstr "نوع الماكينة"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_machine
+msgid "Machines"
+msgstr "الماكينات"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_maintenance
+#: model:ir.model.fields,field_description:lms.field_lms_machine__maintenance_ids
+#: model:ir.ui.menu,name:lms.menu_lms_maintenance
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_machine_form
+msgid "Maintenance"
+msgstr "الصيانة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__maintenance_interval
+msgid "Maintenance Every (days)"
+msgstr "الصيانة كل (يوم)"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__maintenance_type
+msgid "Maintenance Type"
+msgstr "نوع الصيانة"
+
+#. module: lms
+#: model:res.groups,name:lms.group_lms_manager
+msgid "Manager"
+msgstr "مدير"
+
+#. module: lms
+#: model:product.template,name:lms.item_mattress_protector_product_template
+msgid "Mattress Protector"
+msgstr "واقي مرتبة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_has_error
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_has_error
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_has_error
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_has_error
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_has_error
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_has_error
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_has_error
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_ids
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_ids
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_ids
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_ids
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_ids
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_ids
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_ids
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_payment__method
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_search
+msgid "Method"
+msgstr "طريقة الدفع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_product_product__lms_min_qty
+#: model:ir.model.fields,field_description:lms.field_product_template__lms_min_qty
+msgid "Minimum Stock"
+msgstr "الحد الأدنى للمخزون"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__qty_missing
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__qty_missing
+msgid "Missing"
+msgstr "ناقص"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_payment__method__wallet
+msgid "Mobile Wallet / InstaPay"
+msgstr "محفظة إلكترونية / إنستاباي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__mode
+msgid "Mode"
+msgstr "الوضع"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_move_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_invoice_wizard
+#: model:ir.ui.menu,name:lms.menu_lms_invoice_wizard
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_wizard_form
+msgid "Monthly Invoicing"
+msgstr "الفوترة الشهرية"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__move_type
+msgid "Move Type"
+msgstr "نوع الحركة"
+
+#. module: lms
+#: model:ir.actions.server,name:lms.action_server_lms_order_next
+#: model:ir.model.fields.selection,name:lms.selection__lms_scan_wizard__mode__next
+msgid "Move to Next Stage"
+msgstr "نقل للمرحلة التالية"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_service__price_factor
+msgid ""
+"Multiplier applied to the item base price when the price list has no "
+"specific price for this service (e.g. Express = 1.5)."
+msgstr ""
+"معامل يُضرب في السعر الأساسي للصنف إذا لم يكن في قائمة الأسعار سعر محدد لهذه "
+"الخدمة (مثال: المستعجل = 1.5)."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__my_activity_date_deadline
+#: model:ir.model.fields,field_description:lms.field_lms_machine__my_activity_date_deadline
+#: model:ir.model.fields,field_description:lms.field_lms_order__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "My Trips"
+msgstr "رحلاتي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__name
+#: model:ir.model.fields,field_description:lms.field_lms_location__name
+#: model:ir.model.fields,field_description:lms.field_lms_machine__name
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__name
+#: model:ir.model.fields,field_description:lms.field_lms_route__name
+#: model:ir.model.fields,field_description:lms.field_lms_service__name
+#: model:ir.model.fields,field_description:lms.field_lms_trip__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_date_deadline
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_date_deadline
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_summary
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_summary
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_type_id
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_type_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__next_maintenance
+msgid "Next Maintenance"
+msgstr "الصيانة القادمة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Next Stage"
+msgstr "المرحلة التالية"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/wizard/lms_scan_wizard.py:0
+msgid "No order found for barcode \"%s\"."
+msgstr "لا يوجد طلب بالباركود \"%s\"."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/wizard/lms_invoice_wizard.py:0
+msgid "No uninvoiced orders found for this period."
+msgstr "لا توجد طلبات غير مفوترة في هذه الفترة."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__priority__0
+msgid "Normal"
+msgstr "عادي"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_search
+msgid "Not Cancelled"
+msgstr "غير ملغي"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_balance_report__aging__0_current
+msgid "Not Due"
+msgstr "غير مستحق"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_invoice__payment_state__not_paid
+msgid "Not Paid"
+msgstr "غير مدفوع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__note
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__note
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__note
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__notes
+#: model:ir.model.fields,field_description:lms.field_lms_location__notes
+#: model:ir.model.fields,field_description:lms.field_lms_machine__notes
+#: model:ir.model.fields,field_description:lms.field_lms_order__notes
+#: model:ir.model.fields,field_description:lms.field_lms_payment__notes
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__notes
+#: model:ir.model.fields,field_description:lms.field_lms_route__notes
+#: model:ir.model.fields,field_description:lms.field_lms_trip__notes
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_machine_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_route_form
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Notes..."
+msgstr "ملاحظات..."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__invoice_state__no
+msgid "Nothing to Invoice"
+msgstr "لا يوجد ما يُفوتر"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__name
+#: model:ir.model.fields,field_description:lms.field_lms_payment__name
+msgid "Number"
+msgstr "الرقم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_needaction_counter
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_needaction_counter
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_needaction_counter
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_needaction_counter
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_needaction_counter
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_needaction_counter
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_needaction_counter
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__message_has_error_counter
+#: model:ir.model.fields,field_description:lms.field_lms_location__message_has_error_counter
+#: model:ir.model.fields,field_description:lms.field_lms_machine__message_has_error_counter
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__message_has_error_counter
+#: model:ir.model.fields,field_description:lms.field_lms_order__message_has_error_counter
+#: model:ir.model.fields,field_description:lms.field_lms_payment__message_has_error_counter
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__message_has_error_counter
+#: model:ir.model.fields,field_description:lms.field_lms_trip__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__message_needaction_counter
+#: model:ir.model.fields,help:lms.field_lms_location__message_needaction_counter
+#: model:ir.model.fields,help:lms.field_lms_machine__message_needaction_counter
+#: model:ir.model.fields,help:lms.field_lms_maintenance__message_needaction_counter
+#: model:ir.model.fields,help:lms.field_lms_order__message_needaction_counter
+#: model:ir.model.fields,help:lms.field_lms_payment__message_needaction_counter
+#: model:ir.model.fields,help:lms.field_lms_pricelist__message_needaction_counter
+#: model:ir.model.fields,help:lms.field_lms_trip__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__message_has_error_counter
+#: model:ir.model.fields,help:lms.field_lms_location__message_has_error_counter
+#: model:ir.model.fields,help:lms.field_lms_machine__message_has_error_counter
+#: model:ir.model.fields,help:lms.field_lms_maintenance__message_has_error_counter
+#: model:ir.model.fields,help:lms.field_lms_order__message_has_error_counter
+#: model:ir.model.fields,help:lms.field_lms_payment__message_has_error_counter
+#: model:ir.model.fields,help:lms.field_lms_pricelist__message_has_error_counter
+#: model:ir.model.fields,help:lms.field_lms_trip__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التوصيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_product_product__lms_qty_on_hand
+msgid "On Hand"
+msgstr "المتاح"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip__state__progress
+msgid "On the Road"
+msgstr "في الطريق"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__split_by_department
+msgid "One Invoice per Department"
+msgstr "فاتورة لكل قسم"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_wizard_form
+msgid ""
+"One consolidated invoice per customer with every uninvoiced order received "
+"in the period."
+msgstr ""
+"فاتورة مجمعة لكل عميل تضم كل الطلبات غير المفوترة المستلمة خلال الفترة."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_invoice.py:0
+msgid "Only draft invoices can be updated."
+msgstr "يمكن تعديل الفواتير المسودة فقط."
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__department_id
+msgid "Only include orders of this department (leave empty for all)."
+msgstr "تضمين طلبات هذا القسم فقط (اتركه فارغاً للكل)."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_scan_wizard__mode__open
+msgid "Open Order"
+msgstr "فتح الطلب"
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_operations
+msgid "Operations"
+msgstr "التشغيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__order_id
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__order_id
+msgid "Order"
+msgstr "الطلب"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "Order %s is cancelled."
+msgstr "الطلب %s ملغي."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Order / Barcode"
+msgstr "الطلب / الباركود"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__order_count
+#: model:ir.model.fields,field_description:lms.field_lms_location__order_count
+msgid "Order Count"
+msgstr "عدد الطلبات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__name
+msgid "Order No."
+msgstr "رقم الطلب"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_order
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__order_ids
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_order_count
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_order_count
+#: model:ir.ui.menu,name:lms.menu_lms_order
+#: model:ir.ui.menu,name:lms.menu_lms_order_analysis
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_list
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_graph
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_pivot
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Orders"
+msgstr "الطلبات"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_order_analysis
+msgid "Orders Analysis"
+msgstr "تحليل الطلبات"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Orders included:"
+msgstr "الطلبات المتضمنة:"
+
+#. module: lms
+#: model:res.groups,comment:lms.group_lms_production
+msgid "Orders, washing, drying, ironing, QC, supplies and machines."
+msgstr "الطلبات، الغسيل، التجفيف، الكي، الجودة، المستلزمات والماكينات."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Orders:"
+msgstr "الطلبات:"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_location__location_type__other
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__machine_type__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__state__down
+msgid "Out of Service"
+msgstr "خارج الخدمة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__amount_residual
+msgid "Outstanding"
+msgstr "المتبقي"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_balance_report
+#: model:ir.ui.menu,name:lms.menu_lms_balance
+#: model:ir.ui.menu,name:lms.menu_lms_balance_report
+msgid "Outstanding & Aging"
+msgstr "المديونيات وأعمارها"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+msgid "Outstanding:"
+msgstr "المتبقي:"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_balance_report_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_search
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_location__owner_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__owner_id
+#: model:ir.model.fields.selection,name:lms.selection__res_partner__lms_customer_type__owner
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "Owner"
+msgstr "المالك"
+
+#. module: lms
+#: model:lms.department,name:lms.dept_owners
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_search
+msgid "Owners"
+msgstr "الملاك"
+
+#. module: lms
+#: model:product.template,name:lms.supply_packaging_product_template
+msgid "Packaging Film"
+msgstr "رول تغليف"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__amount_paid
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__amount_paid
+#: model:ir.model.fields.selection,name:lms.selection__lms_invoice__payment_state__paid
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Paid"
+msgstr "المدفوع"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Partial"
+msgstr "جزئي"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_invoice__payment_state__partial
+msgid "Partially Paid"
+msgstr "مدفوع جزئياً"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Partner"
+msgstr "جهة الاتصال"
+
+#. module: lms
+#: model:ir.actions.report,name:lms.action_report_lms_payment
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "Payment Receipt"
+msgstr "إيصال دفع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__payment_state
+msgid "Payment State"
+msgstr "حالة الدفع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_payment_days
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_payment_days
+msgid "Payment Terms (days)"
+msgstr "مدة السداد (يوم)"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_payment
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__payment_ids
+#: model:ir.ui.menu,name:lms.menu_lms_payment
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Payments"
+msgstr "المدفوعات"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip_stop__state__pending
+msgid "Pending"
+msgstr "معلق"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Period"
+msgstr "الفترة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__period_from
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__period_from
+msgid "Period From"
+msgstr "الفترة من"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__period_to
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_wizard__period_to
+msgid "Period To"
+msgstr "الفترة إلى"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Period:"
+msgstr "الفترة:"
+
+#. module: lms
+#: model:lms.department,name:lms.dept_personal
+msgid "Personal Laundry"
+msgstr "غسيل شخصي"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: lms
+#: model_terms:ir.actions.act_window,help:lms.action_lms_invoice
+msgid ""
+"Pick a customer and a period, then \"Load Orders\" collects every uninvoiced "
+"order into one invoice."
+msgstr ""
+"اختر العميل والفترة، ثم \"تحميل الطلبات\" يجمع كل الطلبات غير المفوترة في "
+"فاتورة واحدة."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip__trip_type__pickup
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "Pickup"
+msgstr "استلام"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_route
+msgid "Pickup & Delivery Route"
+msgstr "خط الاستلام والتوصيل"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_trip
+msgid "Pickup & Delivery Trips"
+msgstr "رحلات الاستلام والتوصيل"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_trip
+msgid "Pickup / Delivery Trip"
+msgstr "رحلة استلام / توصيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__qty_total
+msgid "Pieces"
+msgstr "القطع"
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_line_analysis
+msgid "Pieces (Damaged / Missing / Rewash)"
+msgstr "القطع (تالف / ناقص / إعادة غسيل)"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_order_line_analysis
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_graph
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_pivot
+msgid "Pieces Analysis"
+msgstr "تحليل القطع"
+
+#. module: lms
+#: model:product.template,name:lms.item_pillow_case_product_template
+msgid "Pillow Case"
+msgstr "كيس مخدة"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip__state__draft
+msgid "Planned"
+msgstr "مخطط"
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_plant
+msgid "Plant"
+msgstr "المصنع"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Potential duplicates:"
+msgstr "تكرارات محتملة:"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__power_kwh
+msgid "Power (kWh)"
+msgstr "الكهرباء (ك.و.س)"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__machine_type__press
+msgid "Press"
+msgstr "مكبس"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_maintenance__maintenance_type__preventive
+msgid "Preventive"
+msgstr "وقائية"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_line_pivot
+msgid "Price"
+msgstr "السعر"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_price_compare
+#: model:ir.ui.menu,name:lms.menu_lms_price_compare
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_line_pivot
+msgid "Price Comparison"
+msgstr "مقارنة الأسعار"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_service__price_factor
+msgid "Price Factor"
+msgstr "معامل السعر"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__pricelist_id
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_search
+msgid "Price List"
+msgstr "قائمة الأسعار"
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_pricelist
+msgid "Price Lists"
+msgstr "قوائم الأسعار"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_pricelist
+msgid "Price Lists / Contracts"
+msgstr "قوائم الأسعار / العقود"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__price
+msgid "Price per Piece"
+msgstr "سعر القطعة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__pricelist_id
+msgid "Pricelist"
+msgstr "قائمة الأسعار"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__line_ids
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_form
+msgid "Prices"
+msgstr "الأسعار"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_form
+msgid "Print Receipt"
+msgstr "طباعة الإيصال"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__priority
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: lms
+#: model:ir.model,name:lms.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: lms
+#: model:ir.model,name:lms.model_product_product
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: lms
+#: model:res.groups,name:lms.group_lms_production
+msgid "Production"
+msgstr "التشغيل"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_production
+#: model:ir.ui.menu,name:lms.menu_lms_production
+msgid "Production Board"
+msgstr "لوحة التشغيل"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Province"
+msgstr "المحافظة"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_supply_move__move_type__in
+msgid "Purchase / Receive"
+msgstr "شراء / استلام"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__purchase_date
+msgid "Purchase Date"
+msgstr "تاريخ الشراء"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "Quantities cannot be negative."
+msgstr "لا يمكن أن تكون الكميات سالبة."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__qty
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__qty
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__reading_ids
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_machine_form
+msgid "Readings"
+msgstr "القراءات"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__stage__ready
+#: model:ir.model.fields.selection,name:lms.selection__lms_scan_wizard__stage__ready
+msgid "Ready for Delivery"
+msgstr "جاهز للتسليم"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Receipt"
+msgstr "الإيصال"
+
+#. module: lms
+#: model:ir.actions.report,name:lms.action_report_lms_order_receipt
+msgid "Receipt (Thermal)"
+msgstr "إيصال (حراري)"
+
+#. module: lms
+#: model_terms:ir.actions.act_window,help:lms.action_lms_order
+msgid "Receive your first laundry order"
+msgstr "استلم أول طلب غسيل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__qty
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_move_search
+msgid "Received"
+msgstr "المستلم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__contact_name
+msgid "Received / Handed By"
+msgstr "استلم / سلّم بواسطة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__received_by_id
+#: model:ir.model.fields,field_description:lms.field_lms_payment__received_by_id
+msgid "Received By"
+msgstr "استلم بواسطة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__date_received
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__date_received
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Received On"
+msgstr "تاريخ الاستلام"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Received Today"
+msgstr "المستلم اليوم"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "Received by:"
+msgstr "استلم بواسطة:"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "Received from"
+msgstr "استلمنا من"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__stage__receiving
+#: model:ir.model.fields.selection,name:lms.selection__lms_scan_wizard__stage__receiving
+msgid "Receiving"
+msgstr "الاستلام"
+
+#. module: lms
+#: model:res.groups,name:lms.group_lms_reception
+msgid "Reception"
+msgstr "الاستقبال"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_payment__reference
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_invoice.py:0
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Register Payment"
+msgstr "تسجيل دفعة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+msgid "Reload Orders"
+msgstr "إعادة تحميل الطلبات"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Reload Stops"
+msgstr "إعادة تحميل المحطات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__amount_residual
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: lms
+#: model:ir.ui.menu,name:lms.menu_lms_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_form
+msgid "Reset to Draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__user_id
+#: model:ir.model.fields,field_description:lms.field_res_users__user_id
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__activity_user_id
+#: model:ir.model.fields,field_description:lms.field_lms_machine__activity_user_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__qty_rewash
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__qty_rewash
+#: model:ir.model.fields,field_description:lms.field_lms_service__is_rewash
+#: model:lms.service,name:lms.service_rewash
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+msgid "Rewash"
+msgstr "إعادة غسيل"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_service__is_rewash
+msgid "Rewash lines are free of charge by default."
+msgstr "بنود إعادة الغسيل مجانية افتراضياً."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "Rewash of %s"
+msgstr "إعادة غسيل لـ %s"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "Rewash order %s created."
+msgstr "تم إنشاء طلب إعادة الغسيل %s."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_location__location_type__room
+msgid "Room"
+msgstr "غرفة"
+
+#. module: lms
+#: model:lms.department,name:lms.dept_rooms
+msgid "Rooms"
+msgstr "الغرف"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_location__route_id
+#: model:ir.model.fields,field_description:lms.field_lms_order__route_id
+#: model:ir.model.fields,field_description:lms.field_lms_trip__route_id
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "Route"
+msgstr "الخط"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_route
+msgid "Routes"
+msgstr "الخطوط"
+
+#. module: lms
+#: model:res.groups,comment:lms.group_lms_driver
+msgid "Routes, pickup and delivery trips."
+msgstr "الخطوط ورحلات الاستلام والتوصيل."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/wizard/lms_scan_wizard.py:0
+#: model:ir.actions.act_window,name:lms.action_lms_scan_wizard
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_scan_wizard_form
+msgid "Scan"
+msgstr "مسح"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__barcode
+msgid "Scan Order / Bag Barcode"
+msgstr "امسح باركود الطلب / الكيس"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_scan_wizard
+msgid "Scan Order Barcode"
+msgstr "مسح باركود الطلب"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/wizard/lms_scan_wizard.py:0
+msgid "Scan or type a barcode."
+msgstr "امسح أو اكتب الباركود."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_scan_wizard_form
+msgid "Scan the order or bag label..."
+msgstr "امسح ملصق الطلب أو الكيس..."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_route.py:0
+msgid "Select a route first."
+msgstr "اختر الخط أولاً."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_department__sequence
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__sequence
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__sequence
+#: model:ir.model.fields,field_description:lms.field_lms_route__sequence
+#: model:ir.model.fields,field_description:lms.field_lms_service__sequence
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine__serial
+msgid "Serial No."
+msgstr "الرقم التسلسلي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__service_id
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__service_id
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist_line__service_id
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_search
+msgid "Service"
+msgstr "الخدمة"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_service
+#: model:ir.ui.menu,name:lms.menu_lms_service
+msgid "Services"
+msgstr "الخدمات"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_scan_wizard__mode__set
+msgid "Set Stage"
+msgstr "تحديد المرحلة"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "Set a rewash quantity on at least one line."
+msgstr "حدد كمية إعادة غسيل في بند واحد على الأقل."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_payment
+msgid "Signature: ______________"
+msgstr "التوقيع: ______________"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__signed_qty
+msgid "Signed Qty"
+msgstr "الكمية بالإشارة"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_trip_stop__state__skipped
+msgid "Skipped"
+msgstr "تم التخطي"
+
+#. module: lms
+#: model:product.template,name:lms.item_sofa_cover_product_template
+msgid "Sofa Cover"
+msgstr "كسوة كنبة"
+
+#. module: lms
+#: model:product.template,name:lms.supply_softener_product_template
+msgid "Softener"
+msgstr "منعم"
+
+#. module: lms
+#: model:lms.service,name:lms.service_special
+msgid "Special Treatment"
+msgstr "معالجة خاصة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_order__stage
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__stage
+#: model:ir.model.fields,field_description:lms.field_lms_scan_wizard__stage
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_line_search
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: lms
+#: model:product.template,name:lms.supply_stain_remover_product_template
+msgid "Stain Remover"
+msgstr "مزيل بقع"
+
+#. module: lms
+#: model:lms.service,name:lms.service_stain
+msgid "Stain Treatment"
+msgstr "إزالة البقع"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_maintenance_form
+msgid "Start"
+msgstr "بدء"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_form
+msgid "Start Trip"
+msgstr "بدء الرحلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__state
+#: model:ir.model.fields,field_description:lms.field_lms_machine__state
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__state
+#: model:ir.model.fields,field_description:lms.field_lms_order__state
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__state
+#: model:ir.model.fields,field_description:lms.field_lms_payment__state
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__state
+#: model:ir.model.fields,field_description:lms.field_lms_trip__state
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__activity_state
+#: model:ir.model.fields,help:lms.field_lms_machine__activity_state
+#: model:ir.model.fields,help:lms.field_lms_order__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مر\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_supply_move
+#: model:ir.ui.menu,name:lms.menu_lms_supply_move
+msgid "Stock Movements"
+msgstr "حركات المخزون"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip__stop_count
+msgid "Stop Count"
+msgstr "عدد المحطات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip__stop_ids
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_list
+msgid "Stops"
+msgstr "المحطات"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Street 2..."
+msgstr "الشارع 2..."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "Street..."
+msgstr "الشارع..."
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__name
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__amount_untaxed
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__subtotal
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__subtotal
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Subtotal"
+msgstr "الإجمالي الفرعي"
+
+#. module: lms
+#: model:ir.actions.act_window,name:lms.action_lms_supply
+#: model:ir.ui.menu,name:lms.menu_lms_supply
+msgid "Supplies"
+msgstr "المستلزمات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__product_id
+#: model:ir.model.fields.selection,name:lms.selection__product_template__lms_type__supply
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_move_search
+msgid "Supply"
+msgstr "مستلزم"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_move_pivot
+msgid "Supply Consumption"
+msgstr "استهلاك المستلزمات"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_supply_move
+msgid "Supply Stock Movement"
+msgstr "حركة مخزون المستلزمات"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_maintenance__technician
+msgid "Technician"
+msgstr "الفني"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_res_partner__user_id
+#: model:ir.model.fields,help:lms.field_res_users__user_id
+msgid "The internal user in charge of this contact."
+msgstr "المستخدم الداخلي المسؤول عن جهة الاتصال هذه."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_invoice.py:0
+msgid "The invoice has no lines."
+msgstr "الفاتورة لا تحتوي على بنود."
+
+#. module: lms
+#: model:ir.model.constraint,message:lms.constraint_lms_location_barcode_uniq
+msgid "The location barcode must be unique."
+msgstr "يجب أن يكون باركود الموقع فريداً."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_payment.py:0
+msgid "The payment amount must be positive."
+msgstr "يجب أن يكون مبلغ الدفعة موجباً."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_maintenance__state__todo
+msgid "To Do"
+msgstr "للتنفيذ"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__invoice_state__to_invoice
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_search
+msgid "To Invoice"
+msgstr "للفوترة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_trip_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_balance_report__amount_total
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__amount_total
+#: model:ir.model.fields,field_description:lms.field_lms_order__amount_total
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_balance_report_list
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_customer_list
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_list
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_machine_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_maintenance_list
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_list
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_list
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_move_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__total_cost
+msgid "Total Cost"
+msgstr "إجمالي التكلفة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_total_invoiced
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_total_invoiced
+msgid "Total Invoiced"
+msgstr "إجمالي المفوتر"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_res_partner__lms_total_paid
+#: model:ir.model.fields,field_description:lms.field_res_users__lms_total_paid
+msgid "Total Paid"
+msgstr "إجمالي المدفوع"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__qty_total
+msgid "Total Pieces"
+msgstr "إجمالي القطع"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_receipt
+msgid "Total pieces"
+msgstr "إجمالي القطع"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Total pieces:"
+msgstr "إجمالي القطع:"
+
+#. module: lms
+#: model:product.template,name:lms.item_towel_product_template
+msgid "Towel"
+msgstr "فوطة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__trip_id
+msgid "Trip"
+msgstr "الرحلة"
+
+#. module: lms
+#: model:ir.model,name:lms.model_lms_trip_stop
+msgid "Trip Stop"
+msgstr "محطة الرحلة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_trip__trip_type
+#: model:ir.model.fields,field_description:lms.field_lms_trip_stop__trip_type
+msgid "Trip Type"
+msgstr "نوع الرحلة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_statement
+msgid "Type"
+msgstr "النوع"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_invoice__activity_exception_decoration
+#: model:ir.model.fields,help:lms.field_lms_machine__activity_exception_decoration
+#: model:ir.model.fields,help:lms.field_lms_order__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي على السجل."
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__state__maintenance
+msgid "Under Maintenance"
+msgstr "تحت الصيانة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__uom_id
+#: model:ir.model.fields.selection,name:lms.selection__lms_location__location_type__unit
+msgid "Unit"
+msgstr "وحدة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_supply_move__unit_cost
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_form
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_supply_list
+msgid "Unit Cost"
+msgstr "تكلفة الوحدة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice_line__price_unit
+#: model:ir.model.fields,field_description:lms.field_lms_order_line__price_unit
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_invoice_search
+msgid "Unpaid"
+msgstr "غير مدفوع"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_order__priority__1
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__amount_tax
+msgid "VAT"
+msgstr "ضريبة القيمة المضافة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_invoice__tax_percent
+msgid "VAT %"
+msgstr "ضريبة القيمة المضافة %"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_invoice_document
+msgid "VAT ("
+msgstr "ضريبة القيمة المضافة ("
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__date_start
+msgid "Valid From"
+msgstr "سارية من"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_pricelist__date_end
+msgid "Valid Until"
+msgstr "سارية حتى"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_route__vehicle
+msgid "Vehicle"
+msgstr "المركبة"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_location__location_type__villa
+msgid "Villa"
+msgstr "فيلا"
+
+#. module: lms
+#: model:lms.department,name:lms.dept_villas
+msgid "Villas"
+msgstr "الفيلات"
+
+#. module: lms
+#: model:lms.service,name:lms.service_wash
+msgid "Wash"
+msgstr "غسيل"
+
+#. module: lms
+#: model:lms.service,name:lms.service_wash_dry
+msgid "Wash + Dry"
+msgstr "غسيل + تجفيف"
+
+#. module: lms
+#: model:lms.service,name:lms.service_wash_iron
+msgid "Wash + Iron"
+msgstr "غسيل + كي"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__machine_type__washer
+msgid "Washer"
+msgstr "غسالة"
+
+#. module: lms
+#: model:ir.model.fields,field_description:lms.field_lms_machine_reading__water_m3
+msgid "Water (m³)"
+msgstr "المياه (م³)"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_form
+msgid "Weight (kg)"
+msgstr "الوزن (كجم)"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_payment_search
+msgid "Without Invoice"
+msgstr "بدون فاتورة"
+
+#. module: lms
+#: model:ir.model.fields.selection,name:lms.selection__lms_machine__state__working
+msgid "Working"
+msgstr "تعمل"
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_order.py:0
+msgid "You cannot cancel an order that is on a confirmed invoice."
+msgstr "لا يمكن إلغاء طلب مدرج في فاتورة مؤكدة."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_invoice.py:0
+msgid "You cannot delete a confirmed invoice. Cancel it first."
+msgstr "لا يمكن حذف فاتورة مؤكدة. قم بإلغائها أولاً."
+
+#. module: lms
+#. odoo-python
+#: code:addons/lms/models/lms_payment.py:0
+msgid "You cannot delete a confirmed payment. Cancel it first."
+msgstr "لا يمكن حذف دفعة مؤكدة. قم بإلغائها أولاً."
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "ZIP"
+msgstr "الرمز البريدي"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "and"
+msgstr "و"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_kanban
+msgid "bags"
+msgstr "أكياس"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_item_form
+msgid "e.g. Bedsheet"
+msgstr "مثال: ملاية سرير"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "e.g. Brandon Freeman"
+msgstr "مثال: أحمد محمد"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_pricelist_form
+msgid "e.g. Company A Contract"
+msgstr "مثال: عقد الشركة أ"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_partner_form_lms
+msgid "e.g. Lumber Inc"
+msgstr "مثال: شركة النور"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_route_form
+msgid "e.g. North Coast Route"
+msgstr "مثال: خط الساحل الشمالي"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_maintenance_form
+msgid "e.g. Replace door seal"
+msgstr "مثال: تغيير جلدة الباب"
+
+#. module: lms
+#: model:ir.model.fields,help:lms.field_lms_route__days
+msgid "e.g. Sun / Tue / Thu"
+msgstr "مثال: الأحد / الثلاثاء / الخميس"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_location_form
+msgid "e.g. Villa 15"
+msgstr "مثال: فيلا 15"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_machine_form
+msgid "e.g. Washer 1"
+msgstr "مثال: غسالة 1"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.report_lms_order_labels
+msgid "pcs"
+msgstr "قطعة"
+
+#. module: lms
+#: model_terms:ir.ui.view,arch_db:lms.view_lms_order_kanban
+msgid "pcs ·"
+msgstr "قطعة ·"
+
+#~ msgid "Drying"
+#~ msgstr "التجفيف"
+
+#~ msgid "Ironing"
+#~ msgstr "الكي"
+
+#~ msgid "Packing"
+#~ msgstr "التغليف"
+
+#~ msgid "Quality Control"
+#~ msgstr "مراقبة الجودة"
+
+#~ msgid "Scan Barcode"
+#~ msgstr "مسح الباركود"
+
+#~ msgid "Sorting"
+#~ msgstr "الفرز"
+
+#~ msgid "Trips"
+#~ msgstr "الرحلات"
+
+#~ msgid "Washing"
+#~ msgstr "الغسيل"
