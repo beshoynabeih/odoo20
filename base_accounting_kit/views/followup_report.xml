@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<!--    Res Partner FollowUp Form View-->
+    <record id="res_partner_followup_view_form" model="ir.ui.view">
+        <field name="name">res.partner.followup.view.form</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Customer Follow-up" create="false" edit="false">
+                <header>
+                    <button name="action_send_followup" type="object"
+                            string="Send Follow-up" class="btn-primary"
+                            invisible="followup_status == 'no_action_needed'"/>
+                    <button name="action_print_followup_letter" type="object"
+                            string="Print Letter"/>
+                    <field name="followup_status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Status">
+                            <field name="followup_level_id" string="Last Step Sent"/>
+                            <field name="latest_followup_date" string="Last Sent On"/>
+                            <field name="next_reminder_date" string="Next Step On" invisible="not invoice_list"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_due" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="total_overdue" widget="monetary" options="{'currency_field': 'currency_id'}"
+                                   decoration-danger="total_overdue > 0"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status" invisible="invoice_list">
+                        Nothing is open for this customer: no reminder to send.
+                    </div>
+                    <div invisible="not invoice_list">
+                        <separator string="Open Invoices"/>
+                        <field name="invoice_list" nolabel="1">
+                            <list decoration-danger="invoice_date_due and invoice_date_due &lt; context_today().strftime('%Y-%m-%d')">
+                                <field name="currency_id" column_invisible="1"/>
+                                <field name="company_currency_id" column_invisible="1"/>
+                                <field name="invoice_date_due" string="Due"/>
+                                <field name="name" string="Invoice"/>
+                                <field name="invoice_date" string="Invoiced" optional="show"/>
+                                <field name="amount_residual_signed" string="Still to Pay" sum="Total"/>
+                                <field name="amount_total_signed" string="Invoice Total" optional="show"/>
+                                <field name="payment_state" widget="badge" optional="hide"/>
+                            </list>
+                        </field>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+<!--    Res Partner Statements Form View-->
+    <record id="res_partner_statements_view_tree" model="ir.ui.view">
+        <field name="name">res.partner.statements.view.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Customer Follow-ups" create="false" import="false" delete="false">
+                <field name="currency_id" invisible="1"/>
+                <field name="name"/>
+                <field name="total_due" widget="monetary" options="{'currency_field': 'currency_id'}" sum="Total"/>
+                <field name="total_overdue" widget="monetary" options="{'currency_field': 'currency_id'}"
+                       sum="Total"/>
+                <field name="followup_status"/>
+            </list>
+        </field>
+    </record>
+<!--Res Partner Search View Inherit-->
+    <record id="view_res_partner_filter" model="ir.ui.view">
+        <field name="name">res.partner.view.search.inherit.base.accounting.kit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="supplier" position="after">
+                <separator/>
+                <filter string="Overdue, waiting"
+                        name="filter_with_overdue_invoices"
+                        groups="account.group_account_user"
+                        domain="[('followup_status', '=', 'with_overdue_invoices')]"/>
+                <filter string="Reminder due"
+                        name="filter_in_need_of_action"
+                        groups="account.group_account_user"
+                        domain="[('followup_status', '=', 'in_need_of_action')]"/>
+                <filter string="Up to date"
+                        name="filter_no_action_needed"
+                        groups="account.group_account_user"
+                        domain="[('followup_status', '=', 'no_action_needed')]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+<!--Action follow-up report  -->
+    <record id="action_view_list_customer_statements" model="ir.actions.act_window">
+        <field name="name">Follow-up Reports</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('res_partner_statements_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('res_partner_followup_view_form')})]"/>
+        <field name="context">{'search_default_filter_in_need_of_action':1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Every customer is up to date
+            </p>
+            <p>Customers appear here once one of their invoices reaches a step of the reminder plan.</p>
+        </field>
+    </record>
+<!--Follow-up Reports MenuItem-->
+    <menuitem id="customer_statements_menu" name="Follow-up Reports"
+              parent="account.menu_finance_receivables"
+              action="action_view_list_customer_statements" sequence="20"
+              groups="account.group_account_user"/>
+</odoo>
