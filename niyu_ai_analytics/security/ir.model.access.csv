@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_niyu_dashboard_user,niyu.dashboard.user,model_niyu_dashboard,group_niyu_ai_analytics_user,1,1,1,1
+access_niyu_dashboard_manager,niyu.dashboard.manager,model_niyu_dashboard,group_niyu_ai_analytics_manager,1,1,1,1
+access_niyu_widget_user,niyu.widget.user,model_niyu_widget,group_niyu_ai_analytics_user,1,1,1,1
+access_niyu_widget_manager,niyu.widget.manager,model_niyu_widget,group_niyu_ai_analytics_manager,1,1,1,1
+access_niyu_dataset_user,niyu.dataset.user,model_niyu_dataset,group_niyu_ai_analytics_user,1,1,1,1
+access_niyu_dataset_manager,niyu.dataset.manager,model_niyu_dataset,group_niyu_ai_analytics_manager,1,1,1,1

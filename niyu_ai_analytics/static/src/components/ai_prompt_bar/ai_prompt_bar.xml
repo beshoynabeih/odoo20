@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="niyu_ai_analytics.AIPromptBar" owl="1">
+        <div class="p-3 border-bottom">
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g., 'Add sales by salesperson...'"
+                    t-model="state.prompt"
+                    t-on-keyup="onKeyUp"
+                    t-att-disabled="props.isProcessing"
+                />
+                <button class="btn btn-secondary" t-on-click="sendPrompt" t-att-disabled="props.isProcessing or !state.prompt">
+                    <t t-if="props.isProcessing">
+                        <i class="fa fa-spinner fa-spin me-1"/> Processing...
+                    </t>
+                    <t t-else="">
+                        <i class="fa fa-paper-plane me-1"/> Send
+                    </t>
+                </button>
+            </div>
+        </div>
+    </t>
+
+</templates>

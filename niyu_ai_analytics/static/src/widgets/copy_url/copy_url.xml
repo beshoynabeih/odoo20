@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="niyu_ai_analytics.CopyUrlField" owl="1">
+    <div class="o_input_copy_group" style="display:flex; gap:.5rem; align-items:center;">
+      <!-- render-only input; value flows from the field itself -->
+      <input class="o_input" t-att-readonly="true" t-att-value="props.value || ''" style="flex:1;"/>
+      <button type="button" class="btn btn-secondary" t-on-click="onCopy" title="Copy">
+        <i class="fa fa-clipboard"/> Copy
+      </button>
+    </div>
+  </t>
+</templates>

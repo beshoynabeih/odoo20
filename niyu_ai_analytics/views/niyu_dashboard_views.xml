@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Dashboards ================= -->
+
+    <record id="niyu_dashboard_view_list" model="ir.ui.view">
+        <field name="name">niyu.dashboard.list</field>
+        <field name="model">niyu.dashboard</field>
+        <field name="arch" type="xml">
+            <list string="AI Dashboards">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="niyu_dashboard_view_form" model="ir.ui.view">
+        <field name="name">niyu.dashboard.form</field>
+        <field name="model">niyu.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="AI Dashboard">
+                <header>
+                <field name="state" widget="statusbar" statusbar_visible="draft,published"/>
+                <button name="action_preview" type="object" string="Preview" class="oe_highlight" invisible="not id"/>
+                <button name="action_rotate_share_token" type="object" string="Rotate Public Link" invisible="not share_enabled"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Monthly Sales Dashboard..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Widgets" name="widgets">
+                            <group>
+                            <field name="widget_ids">
+                                <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name"/>
+                                <field name="widget_class"/>
+                                <field name="widget_type"/>
+                                </list>
+                            </field>
+                            </group>
+                        </page>
+
+                        <page string="AI Prompt History" name="prompt_history">
+                            <group>
+                            <field name="user_prompt_history" readonly="1" widget="text"/>
+                            </group>
+                        </page>
+
+                        <page string="Share / Links" name="share_links">
+                            <!-- Fields only inside groups. No colspan, no comments, no separators in the group -->
+                            <group>
+                            <field name="share_enabled"/>
+                            </group>
+
+                            <group>
+                            <field name="share_url_internal" readonly="1" invisible="not id"/>
+                            <field name="share_url_public" readonly="1" invisible="not share_enabled"/>
+                            
+                            </group>
+                            
+                            <separator string="Notes"/>
+                            <div class="text-muted">
+                            • Internal Preview opens inside Odoo with navbar. <br/>
+                            • Public URL is accessible without login while sharing is enabled. You can rotate the link anytime.
+                            </div>
+                        </page>
+                        </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="niyu_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Dashboards</field>
+        <field name="res_model">niyu.dashboard</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first AI-powered dashboard!
+            </p>
+            <p>This is the developer view. The main application is accessed through the Builder Studio.</p>
+        </field>
+    </record>
+
+    <record id="niyu_studio_action" model="ir.actions.client">
+        <field name="name">Builder Studio</field>
+        <field name="tag">niyu_ai_analytics.studio</field>
+    </record>
+
+    <record id="niyu_dashboard_showcase_action" model="ir.actions.client">
+        <field name="name">Dashboard Viewer</field>
+        <field name="tag">niyu_ai_analytics.ReactDashboardWrapper</field>
+    </record>
+
+    <record id="niyu_dashboard_form_view_studio_button" model="ir.ui.view">
+        <field name="name">niyu.dashboard.form.studio.button</field>
+        <field name="model">niyu.dashboard</field>
+        <field name="inherit_id" ref="niyu_ai_analytics.niyu_dashboard_view_form"/>
+        <field name="arch" type="xml">
+        <xpath expr="//form/header" position="inside">
+            <button name="action_open_studio"
+                    type="object"
+                    string="Studio Editor"
+                    class="oe_highlight"
+                    help="Open the AI Studio to add or edit widgets for this dashboard."/>
+        </xpath>
+        </field>
+    </record>
+
+    <!-- ================= Datasets ================= -->
+
+    <record id="niyu_dataset_view_list" model="ir.ui.view">
+        <field name="name">niyu.dataset.list</field>
+        <field name="model">niyu.dataset</field>
+        <field name="arch" type="xml">
+            <list string="Datasets">
+                <field name="name"/>
+                <field name="widget_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="niyu_dataset_view_form" model="ir.ui.view">
+        <field name="name">niyu.dataset.form</field>
+        <field name="model">niyu.dataset</field>
+        <field name="arch" type="xml">
+            <form string="Dataset">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="e.g. Sales 2023"/>
+                        <field name="widget_id"/>
+                    </group>
+                    <group string="SQL">
+                        <field name="sql_query" nolabel="1" placeholder="SELECT ..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="niyu_dataset_view_search" model="ir.ui.view">
+        <field name="name">niyu.dataset.search</field>
+        <field name="model">niyu.dataset</field>
+        <field name="arch" type="xml">
+            <search string="Search Datasets">
+                <field name="name"/>
+                <field name="widget_id"/>
+                <filter name="without_widget" string="Without Widget" domain="[('widget_id','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="niyu_dataset_action" model="ir.actions.act_window">
+        <field name="name">Datasets</field>
+        <field name="res_model">niyu.dataset</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="niyu_dataset_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No datasets yet</p>
+            <p>Use this area to debug and refine the SQL for your widgets.</p>
+        </field>
+    </record>
+
+    <!-- ================= Menus ================= -->
+
+    <menuitem
+        id="niyu_ai_analytics_menu_root"
+        name="Niyu Dashboard AI"
+        sequence="8"
+        web_icon="niyu_ai_analytics,static/description/icon.png"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="niyu_dashboard_menu"
+        name="Dashboards (Admin)"
+        parent="niyu_ai_analytics_menu_root"
+        action="niyu_dashboard_action"
+        sequence="8"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="niyu_dataset_menu"
+        name="Datasets (Admin)"
+        parent="niyu_ai_analytics_menu_root"
+        action="niyu_dataset_action"
+        sequence="6"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="niyu_studio_menu"
+        name="Builder Studio"
+        parent="niyu_ai_analytics_menu_root"
+        action="niyu_studio_action"
+        sequence="1"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="niyu_dashboard_showcase_menu"
+        name="Dashboard Viewer"
+        parent="niyu_ai_analytics_menu_root"
+        action="niyu_dashboard_showcase_action"
+        sequence="2"
+        groups="base.group_user"/>
+
+</odoo>
